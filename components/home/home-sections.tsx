@@ -161,7 +161,7 @@ function Introduction() {
                 </div>
               ))}
               <div className="w-full rounded-xl bg-accent px-5 py-4 text-center">
-                <p className="font-bold text-white">Measurable Organic Growth</p>
+                <p className="font-bold text-[#F8FAFC]">Measurable Organic Growth</p>
               </div>
             </div>
           </div>
@@ -391,7 +391,7 @@ function PricingPreview() {
                 }`}
               >
                 {plan.recommended && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-bold text-white">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-bold text-[#F8FAFC]">
                     Recommended
                   </span>
                 )}
@@ -450,21 +450,21 @@ function FinalCTA() {
     <section className="relative overflow-hidden bg-accent py-20 md:py-28">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-white/10 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#F8FAFC]/10 blur-3xl"
       />
       <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
         <Reveal>
-          <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-white md:text-5xl">
+          <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-[#F8FAFC] md:text-5xl">
             Your Website Has More Potential. <em className="font-display italic">Let&apos;s Unlock It.</em>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#F8FAFC]/85 md:text-lg">
             Get a clearer picture of what&apos;s holding your website back and discover the
             opportunities waiting to be explored.
           </p>
           <div className="mt-8 flex justify-center">
             <a
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-md bg-[#E0E7FF] px-8 py-4 text-base font-semibold text-[#0B0F19] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+              className="group inline-flex items-center gap-2 rounded-md bg-[#F8FAFC] px-8 py-4 text-base font-semibold text-[#0F0A0A] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
             >
               Get Your Free Website Audit
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

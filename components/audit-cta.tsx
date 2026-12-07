@@ -96,7 +96,7 @@ export function AuditCTA({ compact = false, className = '' }: AuditCTAProps) {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-accent px-6 text-sm font-semibold text-white transition-all duration-300 hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-accent px-6 text-sm font-semibold text-[#F8FAFC] transition-all duration-300 hover:opacity-90 disabled:opacity-60 sm:w-auto"
       >
         {status === 'loading' && <Loader2 className="h-4 w-4 animate-spin" />}
         {status === 'loading' ? 'Analyzing…' : 'Analyze My Website'}

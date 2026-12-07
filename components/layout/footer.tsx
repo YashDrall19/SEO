@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-[#E0E7FF]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-[#F8FAFC]">
                 <Circle className="h-5 w-5 fill-current" />
               </span>
               <span className="text-[17px] font-extrabold tracking-tight text-primary">

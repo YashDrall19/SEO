@@ -201,16 +201,16 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>
             <div className="rounded-2xl bg-accent p-10 text-center md:p-14">
-              <h2 className="text-2xl font-extrabold tracking-tight text-white md:text-4xl">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#F8FAFC] md:text-4xl">
                 Ready to fix your <em className="font-display italic">{service.name.toLowerCase()}?</em>
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-white/85">
+              <p className="mx-auto mt-4 max-w-xl text-[#F8FAFC]/85">
                 Start with a free audit — we will show you exactly where your website stands and what to fix first.
               </p>
               <div className="mt-8 flex justify-center">
                 <a
                   href="/contact"
-                  className="group inline-flex items-center gap-2 rounded-md bg-[#E0E7FF] px-8 py-4 text-base font-semibold text-[#0B0F19] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                  className="group inline-flex items-center gap-2 rounded-md bg-[#F8FAFC] px-8 py-4 text-base font-semibold text-[#0F0A0A] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   Get Your Free Audit
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

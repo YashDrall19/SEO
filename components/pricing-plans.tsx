@@ -60,7 +60,7 @@ export function PricingPlans() {
                     onClick={() => setAnnual(isAnnual)}
                     aria-pressed={active}
                     className={`relative rounded-full px-6 py-2 text-sm font-semibold transition-colors duration-300 ${
-                      active ? 'text-white' : 'text-muted hover:text-primary'
+                      active ? 'text-[#F8FAFC]' : 'text-muted hover:text-primary'
                     }`}
                   >
                     {active && (
@@ -93,7 +93,7 @@ export function PricingPlans() {
                     }`}
                   >
                     {plan.recommended && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-bold text-white">
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-bold text-[#F8FAFC]">
                         Recommended
                       </span>
                     )}

@@ -37,7 +37,7 @@ export function Navbar() {
       >
         <div className="flex h-14 items-center justify-between gap-3 md:h-[84px]">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Optivance home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[#E0E7FF] shadow-[0_6px_20px_-8px_var(--accent)] md:h-11 md:w-11">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[#F8FAFC] shadow-[0_6px_20px_-8px_var(--accent)] md:h-11 md:w-11">
               <Circle className="h-5 w-5 fill-current md:h-6 md:w-6" />
             </span>
             <span className="font-display text-[19px] font-semibold tracking-tight text-primary sm:text-[21px]">

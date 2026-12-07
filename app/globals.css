@@ -4,26 +4,26 @@
 
 :root {
   --background: #f8fafc;
-  --background-secondary: #e0e7ff;
+  --background-secondary: #fff7ed;
   --card: #ffffff;
-  --foreground: #0b0f19;
-  --foreground-muted: #475569;
-  --accent: #6366f1;
-  --accent-2: #a78bfa;
-  --border: rgba(11, 15, 25, 0.12);
-  --glow: rgba(99, 102, 241, 0.16);
+  --foreground: #0f0a0a;
+  --foreground-muted: #52525b;
+  --accent: #f97316;
+  --accent-2: #fbbf24;
+  --border: rgba(15, 10, 10, 0.12);
+  --glow: rgba(249, 115, 22, 0.16);
 }
 
 .dark {
-  --background: #0b0f19;
-  --background-secondary: #1e1f2e;
-  --card: #1e1f2e;
-  --foreground: #e0e7ff;
-  --foreground-muted: #94a3b8;
-  --accent: #6366f1;
-  --accent-2: #a78bfa;
-  --border: rgba(224, 231, 255, 0.14);
-  --glow: rgba(99, 102, 241, 0.2);
+  --background: #0f0a0a;
+  --background-secondary: #1f1a17;
+  --card: #1f1a17;
+  --foreground: #f8fafc;
+  --foreground-muted: #a1a1aa;
+  --accent: #f97316;
+  --accent-2: #fbbf24;
+  --border: rgba(248, 250, 252, 0.14);
+  --glow: rgba(249, 115, 22, 0.2);
 }
 
 @layer base {

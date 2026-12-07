@@ -71,7 +71,7 @@ export function ResourcesClient() {
                 aria-pressed={category === c}
                 className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 ${
                   category === c
-                    ? 'border-accent bg-accent text-white'
+                    ? 'border-accent bg-accent text-[#F8FAFC]'
                     : 'border-hair text-muted hover:border-accent/50 hover:text-primary'
                 }`}
               >

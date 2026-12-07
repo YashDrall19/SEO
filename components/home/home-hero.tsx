@@ -58,7 +58,7 @@ export function HomeHero() {
           >
             <a
               href="#free-audit"
-              className="group inline-flex items-center gap-2 rounded-md bg-accent px-7 py-3.5 text-base font-semibold text-white shadow-[0_8px_24px_-8px_var(--accent)] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+              className="group inline-flex items-center gap-2 rounded-md bg-accent px-7 py-3.5 text-base font-semibold text-[#F8FAFC] shadow-[0_8px_24px_-8px_var(--accent)] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
             >
               Get Your Free SEO Audit
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
