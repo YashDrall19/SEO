@@ -70,6 +70,7 @@
     background-color: var(--card);
     border: 1px solid var(--border);
   }
+  .accent-soft { background-color: color-mix(in srgb, var(--accent) 12%, transparent); }
   .glow-spot {
     background: radial-gradient(closest-side, var(--glow), transparent);
   }
