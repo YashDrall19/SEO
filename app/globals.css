@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f5f5f2;
+  --background-secondary: #ffffff;
+  --card: #ffffff;
+  --foreground: #20212b;
+  --foreground-muted: #686b78;
+  --accent: #527ce8;
+  --accent-2: #827be0;
+  --border: rgba(25, 26, 37, 0.12);
+  --glow: rgba(82, 124, 232, 0.10);
+}
+
+.dark {
+  --background: #191a25;
+  --background-secondary: #20212d;
+  --card: #252633;
+  --foreground: #f5f5f7;
+  --foreground-muted: #a5a6b3;
+  --accent: #668ff5;
+  --accent-2: #aaa4f5;
+  --border: rgba(255, 255, 255, 0.10);
+  --glow: rgba(102, 143, 245, 0.14);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .bg-base { background-color: var(--background); }
+  .bg-base-2 { background-color: var(--background-secondary); }
+  .bg-card { background-color: var(--card); }
+  .text-primary { color: var(--foreground); }
+  .text-muted { color: var(--foreground-muted); }
+  .text-accent { color: var(--accent); }
+  .bg-accent { background-color: var(--accent); }
+  .border-hair { border-color: var(--border); }
+  .surface {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+  }
+  .glow-spot {
+    background: radial-gradient(closest-side, var(--glow), transparent);
+  }
+  .font-display {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.theme-fade,
+.theme-fade::before,
+body, .bg-base, .bg-base-2, .bg-card, .text-primary, .text-muted, .border-hair {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
