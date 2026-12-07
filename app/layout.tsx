@@ -22,14 +22,14 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.northpeakgrowth.com'),
   title: {
-    default: 'Northpeak Growth — SEO & Website Optimization Agency',
-    template: '%s | Northpeak Growth',
+    default: 'Optivance — SEO & Website Optimization Agency',
+    template: '%s | Optivance',
   },
   description:
     'We help businesses grow their online visibility, improve website performance, and turn valuable content into measurable organic growth.',
   openGraph: {
     type: 'website',
-    siteName: 'Northpeak Growth',
+    siteName: 'Optivance',
     images: [{ url: 'https://bolt.new/static/og_default.png' }],
   },
   twitter: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: '#191A25',
+  themeColor: '#0B0F19',
 } as const;
 
 export default function RootLayout({

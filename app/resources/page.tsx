@@ -5,7 +5,7 @@ import { ResourcesClient } from '@/components/resources-client';
 export const metadata: Metadata = {
   title: 'Resources — SEO & Website Growth Insights',
   description:
-    'Practical guides on SEO, website performance, technical SEO, blog optimization and digital growth from the Northpeak Growth editorial team.',
+    'Practical guides on SEO, website performance, technical SEO, blog optimization and digital growth from the Optivance editorial team.',
   alternates: { canonical: '/resources' },
 };
 

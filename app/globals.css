@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --background: #f5f5f2;
-  --background-secondary: #ffffff;
+  --background: #f8fafc;
+  --background-secondary: #e0e7ff;
   --card: #ffffff;
-  --foreground: #20212b;
-  --foreground-muted: #686b78;
-  --accent: #527ce8;
-  --accent-2: #827be0;
-  --border: rgba(25, 26, 37, 0.12);
-  --glow: rgba(82, 124, 232, 0.10);
+  --foreground: #0b0f19;
+  --foreground-muted: #475569;
+  --accent: #6366f1;
+  --accent-2: #a78bfa;
+  --border: rgba(11, 15, 25, 0.12);
+  --glow: rgba(99, 102, 241, 0.16);
 }
 
 .dark {
-  --background: #191a25;
-  --background-secondary: #20212d;
-  --card: #252633;
-  --foreground: #f5f5f7;
-  --foreground-muted: #a5a6b3;
-  --accent: #668ff5;
-  --accent-2: #aaa4f5;
-  --border: rgba(255, 255, 255, 0.10);
-  --glow: rgba(102, 143, 245, 0.14);
+  --background: #0b0f19;
+  --background-secondary: #1e1f2e;
+  --card: #1e1f2e;
+  --foreground: #e0e7ff;
+  --foreground-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-2: #a78bfa;
+  --border: rgba(224, 231, 255, 0.14);
+  --glow: rgba(99, 102, 241, 0.2);
 }
 
 @layer base {
@@ -31,18 +31,10 @@
     border-color: var(--border);
   }
   html {
-    scroll-behavior: smooth;
-  }
-  html.lenis, html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden;
+    scroll-behavior: auto;
   }
   body {
+    overflow-x: hidden;
     background-color: var(--background);
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;

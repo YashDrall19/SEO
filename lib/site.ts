@@ -1,9 +1,9 @@
 export const siteConfig = {
-  name: 'Northpeak Growth',
+  name: 'Optivance',
   tagline: 'SEO & Website Optimization Agency',
   description:
     'We help businesses grow their online visibility, improve website performance, and turn valuable content into measurable organic growth.',
-  email: 'hello@northpeakgrowth.com',
+  email: 'hello@optivance.com',
   phone: '+1 (555) 014-2890',
   location: 'Remote-first — serving clients worldwide',
   hours: 'Mon–Fri, 9:00–18:00 (CET)',

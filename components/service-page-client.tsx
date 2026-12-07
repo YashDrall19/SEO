@@ -210,7 +210,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
               <div className="mt-8 flex justify-center">
                 <a
                   href="/contact"
-                  className="group inline-flex items-center gap-2 rounded-md bg-white px-8 py-4 text-base font-semibold text-[#20212B] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                  className="group inline-flex items-center gap-2 rounded-md bg-[#E0E7FF] px-8 py-4 text-base font-semibold text-[#0B0F19] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   Get Your Free Audit
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

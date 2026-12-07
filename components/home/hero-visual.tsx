@@ -30,7 +30,7 @@ export function HeroVisual() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">Organic Traffic</p>
             <p className="mt-1 text-3xl font-extrabold text-primary">
-              48,290 <span className="text-sm font-bold text-emerald-400">+18.4%</span>
+              48,290 <span className="text-sm font-bold text-accent-2">+18.4%</span>
             </p>
           </div>
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
@@ -71,10 +71,10 @@ export function HeroVisual() {
         aria-hidden
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-        className="absolute -left-4 -top-8 rounded-xl border border-hair bg-card px-5 py-4 shadow-xl md:-left-14"
+        className="absolute -left-1 -top-6 rounded-xl border border-hair bg-card px-5 py-4 shadow-xl md:-left-14"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-2/15 text-accent-2">
             <Gauge className="h-4 w-4" />
           </span>
           <div>
@@ -88,7 +88,7 @@ export function HeroVisual() {
         aria-hidden
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
-        className="absolute -bottom-8 -right-3 rounded-xl border border-hair bg-card px-5 py-4 shadow-xl md:-right-12"
+        className="absolute -bottom-6 -right-1 rounded-xl border border-hair bg-card px-5 py-4 shadow-xl md:-right-12"
       >
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-2/20 text-accent-2">
