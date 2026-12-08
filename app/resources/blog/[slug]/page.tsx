@@ -142,7 +142,7 @@ export default function BlogArticlePage({ params }: Props) {
               <Link
                 key={r.slug}
                 href={`/resources/blog/${r.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-hair bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50"
+                className="group flex h-full flex-col rounded-2xl border border-hair bg-card p-6 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50"
               >
                 <span className="w-fit rounded-full border border-hair px-3 py-1 text-xs font-semibold text-accent">{r.category}</span>
                 <h3 className="mt-4 font-bold leading-snug text-primary">{r.title}</h3>

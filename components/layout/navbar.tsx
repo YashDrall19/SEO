@@ -29,18 +29,18 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 md:pt-4">
       <nav
-        className={`mx-auto max-w-[1380px] rounded-[2rem] border px-3 transition-colors duration-300 sm:px-5 md:rounded-full md:px-6 ${
+        className={`mx-auto max-w-[1200px] rounded-[2rem] border px-3 transition-colors duration-300 sm:px-5 md:rounded-full md:px-6 ${
           scrolled || open
             ? 'border-hair bg-base-2/95 shadow-lg shadow-black/10 backdrop-blur-md'
             : 'border-hair bg-base/80 backdrop-blur-sm'
         }`}
       >
-        <div className="flex h-14 items-center justify-between gap-3 md:h-[84px]">
+        <div className="flex h-12 items-center justify-between gap-3 md:h-[68px]">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Optivance home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[#F8FAFC] shadow-[0_6px_20px_-8px_var(--accent)] md:h-11 md:w-11">
-              <Circle className="h-5 w-5 fill-current md:h-6 md:w-6" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-[#F8FAFC] shadow-[0_6px_20px_-8px_var(--accent)] md:h-10 md:w-10">
+              <Circle className="h-4 w-4 fill-current md:h-5 md:w-5" />
             </span>
-            <span className="font-display text-[19px] font-semibold tracking-tight text-primary sm:text-[21px]">
+            <span className="font-display text-lg font-semibold tracking-tight text-primary sm:text-xl">
               Optivance
             </span>
           </Link>

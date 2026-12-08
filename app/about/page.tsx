@@ -143,7 +143,7 @@ export default function AboutPage() {
           <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2">
             {values.map((v) => (
               <StaggerItem key={v.title}>
-                <div className="h-full rounded-2xl border border-hair bg-card p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50">
+                <div className="h-full rounded-2xl border border-hair bg-card p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50">
                   <h3 className="text-lg font-bold text-primary">{v.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{v.description}</p>
                 </div>
@@ -165,7 +165,7 @@ export default function AboutPage() {
           <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
               <StaggerItem key={i}>
-                <div className="rounded-2xl border border-hair bg-card p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50">
+                <div className="rounded-2xl border border-hair bg-card p-8 text-center transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50">
                   <span aria-hidden className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/12 font-display text-2xl italic text-accent">
                     {String.fromCharCode(65 + i)}
                   </span>

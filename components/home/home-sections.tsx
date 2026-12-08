@@ -1,6 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { useRef, useState } from 'react';
 import { Search, Gauge, PenLine, Wrench, ArrowRight } from 'lucide-react';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion-primitives';
 import { SectionHeading } from '@/components/layout/page-hero';
@@ -187,7 +188,7 @@ function CoreSolutions() {
             <StaggerItem key={card.title}>
               <Link
                 href={card.href}
-                className="group block h-full rounded-2xl border border-hair bg-card p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-xl"
+                className="group block h-full rounded-2xl border border-hair bg-card p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-xl"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/12 text-accent transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                   <card.icon className="h-6 w-6" />
@@ -229,7 +230,7 @@ function WhyChooseUs() {
         <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b, i) => (
             <StaggerItem key={b.title}>
-              <div className="group h-full rounded-2xl border border-hair bg-card p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50">
+              <div className="group h-full rounded-2xl border border-hair bg-card p-7 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50">
                 <span className="font-display text-4xl italic text-accent/50">0{i + 1}</span>
                 <h3 className="mt-4 font-bold text-primary">{b.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{b.description}</p>
@@ -243,6 +244,29 @@ function WhyChooseUs() {
 }
 
 function Process() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const markerRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [activeStep, setActiveStep] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start center', 'end center'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    const linePosition = 8 + (timeline.clientHeight - 16) * progress;
+    const timelineTop = timeline.getBoundingClientRect().top;
+    const reachedStep = markerRefs.current.reduce((lastReached, marker, index) => {
+      if (!marker) return lastReached;
+      const markerCenter = marker.getBoundingClientRect().top - timelineTop + marker.offsetHeight / 2;
+      return markerCenter <= linePosition ? index : lastReached;
+    }, 0);
+
+    setActiveStep((current) => (current === reachedStep ? current : reachedStep));
+  });
+
   return (
     <section className="bg-base-2 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -255,13 +279,24 @@ function Process() {
         </Reveal>
         <div className="relative mt-14">
           <div aria-hidden className="absolute left-[19px] top-2 h-[calc(100%-16px)] w-px bg-hair md:left-1/2" />
-          <div className="space-y-10">
+          <motion.div
+            aria-hidden
+            className="absolute left-[19px] top-2 h-[calc(100%-16px)] w-px origin-top bg-accent shadow-[0_0_10px_2px_var(--accent)] md:left-1/2"
+            style={{ scaleY: scrollYProgress }}
+          />
+          <div ref={timelineRef} className="space-y-10">
             {processSteps.map((step, i) => (
               <Reveal key={step.num} delay={i * 0.05}>
                 <div className={`relative flex gap-6 md:w-1/2 ${i % 2 === 1 ? 'md:ml-auto md:pl-14' : 'md:pr-14 md:text-right'}`}>
                   <span
-                    aria-hidden
-                    className={`absolute top-1 flex h-10 w-10 items-center justify-center rounded-full border border-hair bg-card text-xs font-bold text-accent ${
+                    ref={(marker) => {
+                      markerRefs.current[i] = marker;
+                    }}
+                    className={`absolute top-1 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-bold transition-all duration-500 ease-out ${
+                      i <= activeStep
+                        ? 'border-accent bg-accent text-[#F8FAFC] shadow-[0_0_24px_-4px_var(--accent)]'
+                        : 'border-hair bg-card text-accent'
+                    } ${
                       i % 2 === 1 ? 'left-[-21px] md:-left-5' : 'md:-right-5 md:left-auto'
                     } left-0`}
                     style={i % 2 === 1 ? {} : { right: undefined }}
@@ -269,8 +304,12 @@ function Process() {
                     {step.num}
                   </span>
                   <div className="ml-14 md:ml-0">
-                    <h3 className="text-lg font-bold text-primary">{step.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{step.description}</p>
+                    <h3 className={`text-lg font-bold transition-colors duration-500 ${i <= activeStep ? 'text-accent' : 'text-primary'}`}>
+                      {step.title}
+                    </h3>
+                    <p className={`mt-1 text-sm leading-relaxed transition-colors duration-500 ${i <= activeStep ? 'text-primary' : 'text-muted'}`}>
+                      {step.description}
+                    </p>
                   </div>
                 </div>
               </Reveal>
@@ -320,7 +359,7 @@ function CaseStudiesSection() {
         <StaggerGroup className="mt-12 grid gap-6 lg:grid-cols-3">
           {caseStudies.map((cs) => (
             <StaggerItem key={cs.title}>
-              <div className="group flex h-full flex-col rounded-2xl border border-hair bg-card p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50">
+              <div className="group flex h-full flex-col rounded-2xl border border-hair bg-card p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50">
                 <span className="inline-flex w-fit rounded-full border border-hair px-3 py-1 text-xs font-semibold text-muted">
                   {cs.industry}
                 </span>
@@ -384,7 +423,7 @@ function PricingPreview() {
           {plans.map((plan) => (
             <StaggerItem key={plan.id}>
               <div
-                className={`relative flex h-full flex-col rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1.5 ${
+                className={`relative flex h-full flex-col rounded-2xl border p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 ${
                   plan.recommended
                     ? 'border-accent/60 bg-card shadow-[0_0_40px_-12px_var(--accent)]'
                     : 'border-hair bg-card hover:border-accent/50'

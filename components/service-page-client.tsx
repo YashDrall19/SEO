@@ -112,7 +112,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
           <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {service.features.map((f) => (
               <StaggerItem key={f.title}>
-                <div className="h-full rounded-2xl border border-hair bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
+                <div className="h-full rounded-2xl border border-hair bg-card p-7 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-accent/50">
                   <CheckCircle2 className="h-5 w-5 text-accent" />
                   <h3 className="mt-4 font-bold text-primary">{f.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{f.description}</p>

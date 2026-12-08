@@ -56,7 +56,11 @@ export function StaggerGroup({ children, className }: { children: ReactNode; cla
 
 export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div className={className} variants={fadeUp}>
+    <motion.div
+      className={className}
+      variants={fadeUp}
+      whileHover={{ y: -6, transition: { duration: 0.3, ease } }}
+    >
       {children}
     </motion.div>
   );

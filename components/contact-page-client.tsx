@@ -184,7 +184,7 @@ export function ContactPageClient() {
 
   return (
     <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-24 md:px-8 lg:grid-cols-[1fr_1.2fr]">
-      <Reveal>
+      <Reveal className="lg:sticky lg:top-24 lg:self-start">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Contact</p>
           <h2 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-primary md:text-4xl">
