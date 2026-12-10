@@ -1,4 +1,6 @@
 import './globals.css';
+import './site-motion.css';
+import { MotionMain } from '@/components/layout/motion-main';
 import type { Metadata } from 'next';
 import { Manrope, Playfair_Display } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -54,7 +56,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScroll>
             <Navbar />
-            <main>{children}</main>
+            <MotionMain>{children}</MotionMain>
             <Footer />
           </SmoothScroll>
         </ThemeProvider>

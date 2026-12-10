@@ -1,129 +1,90 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { TrendingUp, Gauge, Search, Eye, MousePointerClick } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { Gauge, PenLine, Search, Wrench } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
+import s from './hero-visual.module.css';
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const services = [
+  { name: 'SEO Optimization', slug: 'seo-optimization', icon: Search, copy: 'Improve search visibility and attract relevant organic traffic.' },
+  { name: 'Website Performance', slug: 'website-performance-optimization', icon: Gauge, copy: 'Build faster, smoother experiences that keep visitors engaged.' },
+  { name: 'Technical SEO', slug: 'technical-seo', icon: Wrench, copy: 'Resolve crawlability, indexing and technical performance issues.' },
+  { name: 'Blog & Content Optimization', slug: 'blog-and-content-optimization', icon: PenLine, copy: 'Turn useful content into measurable organic growth.' },
+];
 
-const chartPoints = [12, 18, 15, 24, 30, 28, 40, 48, 46, 58, 66, 78];
-const chartW = 320;
-const chartH = 120;
-const path = chartPoints
-  .map((p, i) => `${i === 0 ? 'M' : 'L'} ${(i / (chartPoints.length - 1)) * chartW} ${chartH - (p / 90) * chartH}`)
-  .join(' ');
+const connectors = [
+  'M180 100 Q330 100 500 245',
+  'M180 390 Q330 390 500 245',
+  'M820 100 Q670 100 500 245',
+  'M820 390 Q670 390 500 245',
+];
 
 export function HeroVisual() {
+  const [active, setActive] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const phone = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const current = selected ?? active;
+  useEffect(() => {
+    if (reduced || selected !== null) return;
+    const timer = window.setInterval(() => setActive(i => (i + 1) % services.length), 2400);
+    return () => window.clearInterval(timer);
+  }, [reduced, selected]);
+
+  function side(start: number) {
+    return <div className={s.side}>{services.slice(start, start + 2).map((item, offset) => (
+      <Link className={s.service} key={item.slug} href={`/solutions/${item.slug}`}
+        onPointerEnter={() => setSelected(start + offset)} onPointerLeave={() => setSelected(null)}
+        onFocus={() => setSelected(start + offset)} onBlur={() => setSelected(null)}>
+        <span className={s.symbol}><item.icon aria-hidden /></span>
+        <h3>{item.name}</h3><p>{item.copy}</p>
+      </Link>
+    ))}</div>;
+  }
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 1, delay: 0.35, ease }}
-      className="relative mx-auto w-full max-w-[520px]"
-    >
-      <motion.div
-        aria-hidden
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative rounded-2xl border border-hair bg-card p-6 shadow-2xl"
-      >
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Organic Traffic</p>
-            <p className="mt-1 text-3xl font-extrabold text-primary">
-              48,290 <span className="text-sm font-bold text-accent-2">+18.4%</span>
-            </p>
-          </div>
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
-            <TrendingUp className="h-5 w-5" />
-          </span>
-        </div>
-        <svg viewBox={`0 0 ${chartW} ${chartH + 8}`} className="mt-5 w-full" role="img" aria-label="Organic traffic growth chart">
-          <defs>
-            <linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <motion.path
-            d={`${path} L ${chartW} ${chartH} L 0 ${chartH} Z`}
-            fill="url(#heroFill)"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.4, delay: 1 }}
-          />
-          <motion.path
-            d={path}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.6, delay: 0.7, ease }}
-          />
+    <div>
+      <div className={s.stage}
+        onPointerMove={event => {
+          if (reduced || event.pointerType !== 'mouse') return;
+          const box = event.currentTarget.getBoundingClientRect();
+          phone.current?.style.setProperty('--ry', `${((event.clientX - box.left) / box.width - .5) * 24}deg`);
+          phone.current?.style.setProperty('--rx', `${(.5 - (event.clientY - box.top) / box.height) * 20}deg`);
+        }}
+        onPointerLeave={() => {
+          phone.current?.style.removeProperty('--rx');
+          phone.current?.style.removeProperty('--ry');
+        }}>
+        <svg className={s.connections} aria-hidden viewBox="0 0 1000 490" preserveAspectRatio="none">
+          {connectors.map((d, index) => (
+            <g key={d} data-lit={selected === index}>
+              <path className={s.hitArea} d={d} />
+              <path className={s.dashes} d={d} />
+            </g>
+          ))}
         </svg>
-        <div className="mt-4 flex items-center justify-between text-xs text-muted">
-          <span>Jan</span><span>Apr</span><span>Aug</span><span>Dec</span>
-        </div>
-      </motion.div>
-
-      <motion.div
-        aria-hidden
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-        className="absolute -left-1 -top-6 rounded-xl border border-hair bg-card px-5 py-4 shadow-xl md:-left-14"
-      >
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-2/15 text-accent-2">
-            <Gauge className="h-4 w-4" />
-          </span>
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Performance</p>
-            <p className="text-lg font-extrabold text-primary">98<span className="text-xs text-muted">/100</span></p>
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        aria-hidden
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
-        className="absolute -bottom-6 -right-1 rounded-xl border border-hair bg-card px-5 py-4 shadow-xl md:-right-12"
-      >
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-2/20 text-accent-2">
-            <Search className="h-4 w-4" />
-          </span>
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">SEO Health</p>
-            <p className="text-lg font-extrabold text-primary">A+</p>
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        aria-hidden
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-        className="absolute -bottom-6 left-6 rounded-xl border border-hair bg-card px-5 py-4 shadow-xl md:left-2"
-      >
-        <div className="flex items-center gap-5">
-          <div className="flex items-center gap-2">
-            <Eye className="h-3.5 w-3.5 text-accent" />
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Impressions</p>
-              <p className="text-sm font-bold text-primary">1.2M</p>
+        {Array.from({length: 16}, (_, i) => <i aria-hidden key={i} className={s.particle} style={{
+          left: `${25 + i * 17 % 50}%`, top: `${12 + i * 31 % 76}%`, animationDelay: `${-i * .41}s`,
+        }} />)}
+        {side(0)}
+        <div className={s.center} aria-hidden="true">
+          <div className={s.orbit} />
+          <div className={s.float}><div ref={phone} className={s.phone}><div className={s.screen}>
+            <div className={s.notch} />
+            <div className={s['phone-top']}><span>✦</span> ORGANIC TRAFFIC</div>
+            <div className={s['phone-copy']}><strong>48,290</strong><em>+18.4%</em></div>
+            <div className={s.sculpture}>
+              <div className={s.halo} /><div className={s.bars}><i/><i/><i/><i/></div>
+              <svg className={s.arrow} viewBox="0 0 180 120"><path d="M12 104 Q65 95 100 56 L155 12 M124 12H155V43" fill="none" stroke="#ffb875" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <MousePointerClick className="h-3.5 w-3.5 text-accent-2" />
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Keywords</p>
-              <p className="text-sm font-bold text-primary">312</p>
+            <div className={s['phone-bottom']}>{services[current].name}
+              <div className={s.dots}>{services.map((item,i) => <i key={item.slug} className={i === current ? s.active : undefined} />)}</div>
             </div>
-          </div>
+            <div className={s.homebar} />
+          </div></div></div>
         </div>
-      </motion.div>
-    </motion.div>
+        {side(2)}
+      </div>
+    </div>
   );
 }

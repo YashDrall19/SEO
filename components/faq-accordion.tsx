@@ -13,7 +13,7 @@ export function FaqAccordion({ items, className = '' }: FaqAccordionProps) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className={`divide-y divide-[color:var(--border)] border-y border-hair ${className}`}>
+    <div className={`motion-faq divide-y divide-[color:var(--border)] border-y border-hair ${className}`}>
       {items.map((item, i) => {
         const isOpen = open === i;
         return (

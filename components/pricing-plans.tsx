@@ -86,7 +86,7 @@ export function PricingPlans() {
               return (
                 <StaggerItem key={plan.id}>
                   <div
-                    className={`relative flex h-full flex-col rounded-2xl border p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 ${
+                    className={`motion-card relative flex h-full flex-col rounded-2xl border p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 ${
                       plan.recommended
                         ? 'border-accent/60 bg-card shadow-[0_0_40px_-12px_var(--accent)]'
                         : 'border-hair bg-card hover:border-accent/50'

@@ -3,7 +3,7 @@ import { CTAButton } from '@/components/ui/cta-button';
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-base">
+    <section className="motion-hero relative flex min-h-[70vh] items-center overflow-hidden bg-base">
       <div aria-hidden className="glow-spot pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[680px] -translate-x-1/2 rounded-full" />
       <div className="relative mx-auto max-w-2xl px-5 text-center md:px-8">
         <p className="font-display text-7xl italic text-accent md:text-8xl">404</p>

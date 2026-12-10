@@ -48,7 +48,7 @@ export function AuditCTA({ compact = false, className = '' }: AuditCTAProps) {
   return (
     <form
       onSubmit={submit}
-      className={`surface rounded-xl p-6 md:p-8 ${className}`}
+      className={`motion-form surface rounded-xl p-6 md:p-8 ${className}`}
       noValidate
     >
       <div className="mb-5 flex items-center gap-3">

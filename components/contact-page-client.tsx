@@ -114,7 +114,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-2xl border border-hair bg-card p-6 md:p-10">
+    <form onSubmit={submit} noValidate className="motion-form rounded-2xl border border-hair bg-card p-6 md:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
         {field('name', 'Full Name', true,
           <input id="contact-name" type="text" value={form.name} onChange={set('name')} placeholder="Jane Smith" className={inputClass} />
@@ -199,7 +199,7 @@ export function ContactPageClient() {
           <dl className="mt-10 space-y-5">
             {contactItems.map((item) => (
               <div key={item.label} className="flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
+                <span className="motion-medallion flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
                   <item.icon className="h-5 w-5" />
                 </span>
                 <div>

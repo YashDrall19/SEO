@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { DepthScene } from './home/depth-scene';
+import style from './home/benefit-cards.module.css';
 import type { Testimonial } from '@/lib/content';
 
 export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
@@ -32,8 +34,9 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
     >
-      <div className="relative rounded-2xl border border-hair bg-card p-8 md:p-12">
-        <Quote aria-hidden className="absolute left-8 top-8 h-10 w-10 text-accent/20" />
+      <DepthScene>
+      <div className={`${style.card} ${style.quote}`}>
+        <Quote aria-hidden className="mx-auto mb-4 h-8 w-8 text-accent" />
         <AnimatePresence mode="wait">
           <motion.figure
             key={index}
@@ -55,6 +58,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
           </motion.figure>
         </AnimatePresence>
       </div>
+      </DepthScene>
 
       <div className="mt-6 flex items-center justify-center gap-4">
         <button

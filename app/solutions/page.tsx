@@ -137,7 +137,7 @@ export default function SolutionsPage() {
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>
-                  <div className="rounded-2xl border border-hair bg-card p-8 lg:[direction:ltr]">
+                  <div className="motion-card rounded-2xl border border-hair bg-card p-8 lg:[direction:ltr]">
                     <p className="text-xs font-bold uppercase tracking-wider text-accent">What&apos;s included</p>
                     <ul className="mt-4 space-y-2.5">
                       {s.included.map((inc) => (
@@ -208,7 +208,7 @@ export default function SolutionsPage() {
           <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {workflow.map((w, i) => (
               <StaggerItem key={w.title}>
-                <div className="h-full rounded-2xl border border-hair bg-card p-7">
+                <div className="motion-card h-full rounded-2xl border border-hair bg-card p-7">
                   <span className="font-display text-4xl italic text-accent/50">0{i + 1}</span>
                   <h3 className="mt-4 font-bold text-primary">{w.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{w.description}</p>

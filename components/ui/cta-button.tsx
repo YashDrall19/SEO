@@ -21,7 +21,7 @@ export function CTAButton({
   withArrow = true,
 }: CTAButtonProps) {
   const base =
-    'group inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 rounded-md whitespace-nowrap';
+    'motion-cta group inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 rounded-md whitespace-nowrap';
   const sizes = size === 'lg' ? 'px-7 py-3.5 text-base' : 'px-5 py-2.5 text-sm';
   const variants = {
     primary:

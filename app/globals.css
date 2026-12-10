@@ -9,12 +9,14 @@
   --foreground: #0f0a0a;
   --foreground-muted: #52525b;
   --accent: #f97316;
+  --accent-ink: #99400c;
   --accent-2: #fbbf24;
   --border: rgba(15, 10, 10, 0.12);
   --glow: rgba(249, 115, 22, 0.16);
 }
 
 .dark {
+  --accent-ink: #ffac70;
   --background: #0f0a0a;
   --background-secondary: #1f1a17;
   --card: #1f1a17;
@@ -71,6 +73,185 @@
   }
 }
 
+.process-journey {
+  position: relative;
+  height: 620vh;
+  color: var(--foreground);
+  background: var(--background-secondary);
+}
+
+.process-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 55%, var(--glow), transparent 80%), var(--background);
+}
+
+.process-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.process-heading {
+  position: absolute;
+  top: clamp(96px, 14vh, 150px);
+  left: 5%;
+  right: 5%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.process-eyebrow,
+.process-milestone-step {
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.process-heading h2 {
+  margin: 12px 0;
+  font-size: clamp(26px, 3.5vw, 54px);
+  letter-spacing: -1.8px;
+}
+
+.process-heading em,
+.process-destination em {
+  color: var(--accent-ink);
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.process-intro {
+  max-width: 740px;
+  color: var(--foreground-muted);
+  font-size: clamp(12px, 1.3vw, 17px);
+  line-height: 1.5;
+}
+
+.process-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.process-milestone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 310px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--glow), transparent), var(--card);
+  box-shadow: 0 15px 50px color-mix(in srgb, var(--foreground) 14%, transparent), inset 0 1px #ffffff15;
+  transform-origin: center;
+  will-change: transform, opacity;
+  pointer-events: none;
+  visibility: hidden;
+  transition: box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+.process-milestone-icon {
+  float: right;
+  width: 34px;
+  height: 34px;
+  color: var(--accent-ink);
+  stroke-width: 1.5;
+}
+
+.process-milestone-step {
+  margin: 0;
+}
+
+.process-milestone h3 {
+  margin: 10px 0;
+  font-size: 30px;
+}
+
+.process-milestone-description {
+  margin: 0;
+  color: var(--foreground-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.process-hud {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  left: 5%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.process-hint {
+  color: var(--foreground-muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.process-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+}
+
+.process-fill {
+  width: 0;
+  height: 100%;
+  background: #ff842d;
+  box-shadow: 0 0 15px #ff842d;
+}
+
+.process-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.process-nav button {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--foreground-muted);
+  background: var(--card);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.process-nav button.active {
+  border-color: var(--accent-ink);
+  color: #17110c;
+  background: #ff842d;
+}
+
+.process-destination {
+  display: grid;
+  min-height: 40vh;
+  place-content: center;
+  padding: 30px;
+  text-align: center;
+  color: var(--foreground);
+  background: var(--background-secondary);
+}
+
+.process-destination h2 {
+  font-size: clamp(24px, 4vw, 48px);
+}
+
+.process-destination > p:last-child {
+  color: var(--foreground-muted);
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -82,6 +263,87 @@
 
 .marquee-paused:hover .animate-marquee {
   animation-play-state: paused;
+}
+
+@media (max-width: 650px) {
+  .process-heading {
+    top: clamp(76px, 12vh, 112px);
+  }
+
+  .process-intro {
+    max-width: 95%;
+  }
+
+  .process-milestone {
+    width: 250px;
+    padding: 16px;
+  }
+
+  .process-milestone h3 {
+    font-size: 25px;
+  }
+
+  .process-milestone-description {
+    font-size: 13px;
+  }
+
+  .process-hud {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .process-track {
+    min-width: 70px;
+  }
+
+  .process-hint {
+    width: 100%;
+  }
+
+  .process-nav button {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-journey {
+    height: auto;
+  }
+
+  .process-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    padding: 30px 20px;
+    overflow: visible;
+  }
+
+  .process-heading,
+  .process-hud {
+    position: relative;
+    inset: auto;
+  }
+
+  .process-cards {
+    position: relative;
+  }
+
+  .process-milestone {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin: 18px 0;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .process-canvas,
+  .process-hud {
+    display: none;
+  }
 }
 
 .theme-fade,

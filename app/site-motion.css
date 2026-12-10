@@ -1,0 +1,82 @@
+/* A pair of orbital tracks behind the interior page titles. */
+.motion-hero { isolation: isolate; }
+.motion-hero::before, .motion-hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: clamp(220px, 38vw, 620px);
+  aspect-ratio: 1;
+  right: -4%;
+  top: 8%;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 50%;
+  transform: perspective(640px) rotateX(57deg) rotateZ(-24deg);
+  box-shadow: inset 0 0 22px var(--glow), 0 0 22px var(--glow);
+}
+.motion-hero::after {
+  right: -1%;
+  top: 1%;
+  transform: perspective(640px) rotateY(60deg) rotateZ(32deg);
+  border-style: dashed;
+}
+.motion-card {
+  position: relative;
+  box-shadow: 0 3px 0 var(--border), 0 16px 32px -25px #54270977;
+}
+.motion-card::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 25%), var(--glow), transparent 60%);
+}
+.motion-form:focus-within {
+  border-color: var(--accent-ink);
+  box-shadow: 0 10px 40px -18px var(--glow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-hero::before { animation: orbit-sway 9s ease-in-out infinite alternate; }
+  .motion-hero::after { animation: orbit-sway 13s ease-in-out -4s infinite alternate-reverse; }
+  .motion-hero h1 { animation: title-arrival .78s cubic-bezier(.2,.75,.2,1) both; }
+  .motion-hero h1 + p { animation: title-arrival .7s .12s both; }
+  .motion-medallion { animation: medallion-hover 5s ease-in-out infinite alternate; }
+  .motion-form { transition: border-color .25s, box-shadow .3s; }
+  .motion-faq button > span:last-child { box-shadow: 0 2px 0 var(--border); }
+  .motion-faq button[aria-expanded=true] > span:last-child { box-shadow: 0 2px 0 var(--accent), 0 0 12px var(--glow); }
+  header a svg, footer a svg { transition: transform .25s ease; }
+  header a:hover svg, footer a:hover svg { transform: translateY(-2px) rotate(-5deg); }
+  .motion-cta:active { scale: .97; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .motion-card { transition: transform .18s ease-out, box-shadow .25s, border-color .25s; }
+  .motion-card:hover {
+    transform: perspective(1000px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg)) translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    box-shadow: 0 4px 0 var(--border), 0 24px 42px -25px #54270977;
+  }
+  .motion-card::before { transition: opacity .2s; }
+  .motion-card:hover::before { opacity: 1; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-article::before {
+      content: '';
+      position: fixed;
+      z-index: 51;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--accent);
+      pointer-events: none;
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes reading-progress { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes orbit-sway { to { translate: -2% -4%; rotate: 12deg; } }
+@keyframes title-arrival { from { opacity: 0; transform: perspective(900px) translateY(18px) rotateX(-9deg); } }
+@keyframes medallion-hover { to { transform: perspective(400px) translateY(-3px) rotateY(14deg); } }

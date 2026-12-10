@@ -51,8 +51,8 @@ export default function BlogArticlePage({ params }: Props) {
   const tocId = (i: number) => `section-${i}`;
 
   return (
-    <article className="bg-base pb-24">
-      <header className="relative overflow-hidden border-b border-hair bg-base-2 pb-14 pt-32 md:pb-20 md:pt-44">
+    <article className="motion-article bg-base pb-24">
+      <header className="motion-hero relative overflow-hidden border-b border-hair bg-base-2 pb-14 pt-32 md:pb-20 md:pt-44">
         <div aria-hidden className="glow-spot pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full" />
         <div className="relative mx-auto max-w-4xl px-5 md:px-8">
           <Link href="/resources" className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
@@ -116,7 +116,7 @@ export default function BlogArticlePage({ params }: Props) {
               </section>
             ))}
 
-            <div className="rounded-2xl border border-accent/40 bg-card p-8">
+            <div className="motion-card rounded-2xl border border-accent/40 bg-card p-8">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Relevant Service</p>
               <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-primary">
                 Need help with <em className="font-display italic text-accent">{service.name.toLowerCase()}?</em>
@@ -142,7 +142,7 @@ export default function BlogArticlePage({ params }: Props) {
               <Link
                 key={r.slug}
                 href={`/resources/blog/${r.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-hair bg-card p-6 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50"
+                className="motion-card group flex h-full flex-col rounded-2xl border border-hair bg-card p-6 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50"
               >
                 <span className="w-fit rounded-full border border-hair px-3 py-1 text-xs font-semibold text-accent">{r.category}</span>
                 <h3 className="mt-4 font-bold leading-snug text-primary">{r.title}</h3>

@@ -14,7 +14,7 @@ function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/resources/blog/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hair bg-card transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-xl"
+      className="motion-card group flex h-full flex-col overflow-hidden rounded-2xl border border-hair bg-card transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-xl"
     >
       <div className="relative aspect-[16/9] overflow-hidden">
         <Image

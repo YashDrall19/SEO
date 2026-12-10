@@ -1,7 +1,6 @@
 'use client';
 
-import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Search, Gauge, PenLine, Wrench, ArrowRight } from 'lucide-react';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion-primitives';
 import { SectionHeading } from '@/components/layout/page-hero';
@@ -14,6 +13,11 @@ import { stats } from '@/lib/site';
 import { caseStudies, testimonials, homeFaqs } from '@/lib/content';
 import { plans } from '@/lib/pricing';
 import Link from 'next/link';
+import Image from 'next/image';
+import { DepthScene } from './depth-scene';
+import benefitsStyle from './benefit-cards.module.css';
+import { BarChart3, RefreshCw, FileText, Headphones } from 'lucide-react';
+import styles from './core-solutions.module.css';
 
 const marqueeItems = [
   'SEO Strategy', 'Website Optimization', 'Technical SEO', 'Content Marketing',
@@ -55,18 +59,22 @@ const serviceCards = [
 
 const benefits = [
   {
+    icon: BarChart3,
     title: 'Data-Driven Recommendations',
     description: 'Every suggestion is backed by evidence — rankings, analytics, and user data — never guesswork or gut feeling.',
   },
   {
+    icon: RefreshCw,
     title: 'Continuous Optimization',
     description: 'Search changes monthly. Our programs keep your website ahead of shifts, not reacting to them after traffic is lost.',
   },
   {
+    icon: FileText,
     title: 'Transparent Reporting',
     description: 'You always know what we did, what moved, and what comes next. No black boxes, no vanity metrics.',
   },
   {
+    icon: Headphones,
     title: 'Dedicated Expert Support',
     description: 'Direct access to the specialist actually working on your website — not a rotating cast of account managers.',
   },
@@ -85,10 +93,10 @@ export function HomeSections() {
     <>
       <TrustStrip />
       <ServiceMarquee items={marqueeItems} />
-      <Introduction />
       <CoreSolutions />
       <WhyChooseUs />
       <Process />
+      <Introduction />
       <Statistics />
       <CaseStudiesSection />
       <Testimonials />
@@ -142,7 +150,8 @@ function Introduction() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="relative overflow-hidden rounded-2xl border border-hair bg-card p-8 md:p-10">
+          <DepthScene>
+          <div className={`${benefitsStyle.card} ${benefitsStyle.philosophy} p-8 md:p-10`}>
             <div aria-hidden className="glow-spot pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full" />
             <div className="relative flex flex-col items-center gap-6">
               {[serviceCards[0], serviceCards[1], serviceCards[2]].map((s, i) => (
@@ -166,52 +175,91 @@ function Introduction() {
               </div>
             </div>
           </div>
+        </DepthScene>
         </Reveal>
       </div>
     </section>
   );
 }
 
+const solutionArt = ['search', 'performance', 'content', 'technical'];
+
 function CoreSolutions() {
+  const section = useRef<HTMLElement>(null);
+  const [position, setPosition] = useState(0);
+  const [animated, setAnimated] = useState(false);
+  const last = serviceCards.length - 1;
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 740px), (prefers-reduced-motion: no-preference) and (min-width: 760px) and (min-height: 640px)');
+    const sync = () => setAnimated(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!animated || !section.current) return;
+    const el = section.current;
+    const update = () => {
+      const range = el.offsetHeight - el.children[0].clientHeight;
+      setPosition(Math.max(0, Math.min(last, -el.getBoundingClientRect().top / range * last)));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [animated, last]);
+
+  function navigate(index: number) {
+    const el = section.current;
+    if (!el) return;
+    const top = window.scrollY + el.getBoundingClientRect().top;
+    window.scrollTo({ top: top + (el.offsetHeight - el.children[0].clientHeight) * index / last, behavior: 'smooth' });
+  }
+
   return (
-    <section className="bg-base-2 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Core Solutions"
-            title={<>Everything Your Website Needs to <em className="font-display italic text-accent">Grow.</em></>}
-            description="Four focused disciplines, one coordinated program. Each service strengthens the others."
-          />
-        </Reveal>
-        <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2">
-          {serviceCards.map((card) => (
-            <StaggerItem key={card.title}>
-              <Link
-                href={card.href}
-                className="group block h-full rounded-2xl border border-hair bg-card p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-xl"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/12 text-accent transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                  <card.icon className="h-6 w-6" />
-                </span>
-                <h3 className="mt-6 text-xl font-bold text-primary">{card.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{card.description}</p>
-                <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2">
-                  {card.points.map((p) => (
-                    <li key={p} className="flex items-center gap-2 text-[13px] text-muted">
-                      <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">
-                  Explore service
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </div>
+    <section ref={section} className={styles.journey} data-animated={animated} aria-labelledby="core-heading">
+      <div className={styles.sticky}><div className={styles.shell}>
+        <header className={styles.header}>
+          <span>Core Solutions</span>
+          <h2 id="core-heading">Everything Your Website Needs to <em>Grow.</em></h2>
+          <p>Four focused disciplines, one coordinated program. Each service strengthens the others.</p>
+        </header>
+        <div className={styles.scene}>
+          {serviceCards.map((card, i) => {
+            const d = i - position;
+            const active = !animated || Math.round(position) === i;
+            return (
+              <article key={card.href} className={styles.stage} aria-hidden={!active} style={animated ? {
+                transform: `translate3d(${d * 75}px,${d * 24}px,${-d * (d > 0 ? 1500 : 850)}px) rotateY(${d * 8}deg)`,
+                opacity: Math.max(0, 1 - Math.abs(d) * 1.08),
+                visibility: Math.abs(d) >= 1 ? 'hidden' : 'visible',
+                filter: `blur(${Math.abs(d) * 4}px)`,
+                zIndex: active ? 2 : 1,
+              } : undefined}>
+                <div className={styles.copy}>
+                  <span className={styles.number} aria-hidden="true">0{i + 1}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                  <ul>{card.points.map(point => <li key={point}>{point}</li>)}</ul>
+                  <Link href={card.href} tabIndex={active ? undefined : -1}>Explore service <ArrowRight size={16} /></Link>
+                </div>
+                <Image src={`/core-solutions/${solutionArt[i]}.svg`} alt="" width={600} height={440} className={styles.art} />
+              </article>
+            );
+          })}
+        </div>
+        {/* {animated && <nav className={styles.nav} aria-label="Core solutions">
+          {serviceCards.map((card, i) => <button key={card.href} onClick={() => navigate(i)} aria-current={Math.round(position) === i ? 'step' : undefined}>
+            <span className={styles.track}><i style={{ transform: `scaleX(${Math.max(0, Math.min(1, position - i + 1))})` }} /></span>
+            <b>0{i + 1}</b> {card.title}
+          </button>)}
+        </nav>} */}
+      </div></div>
     </section>
   );
 }
@@ -228,13 +276,17 @@ function WhyChooseUs() {
           />
         </Reveal>
         <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((b, i) => (
-            <StaggerItem key={b.title}>
-              <div className="group h-full rounded-2xl border border-hair bg-card p-7 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50">
-                <span className="font-display text-4xl italic text-accent/50">0{i + 1}</span>
-                <h3 className="mt-4 font-bold text-primary">{b.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{b.description}</p>
-              </div>
+          {benefits.map((benefit) => (
+            <StaggerItem key={benefit.title}>
+              <DepthScene>
+                <article className={benefitsStyle.card}>
+                  <div className={benefitsStyle.relief} aria-hidden="true">
+                    <div className={benefitsStyle.tile}><benefit.icon size={34} strokeWidth={1.5} /></div>
+                  </div>
+                  <h3 className="mt-5 text-lg font-bold leading-tight text-primary">{benefit.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{benefit.description}</p>
+                </article>
+              </DepthScene>
             </StaggerItem>
           ))}
         </StaggerGroup>
@@ -244,80 +296,258 @@ function WhyChooseUs() {
 }
 
 function Process() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const markerRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const journeyRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLSpanElement>(null);
   const [activeStep, setActiveStep] = useState(0);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start center', 'end center'],
-  });
 
-  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
-    const timeline = timelineRef.current;
-    if (!timeline) return;
+  useEffect(() => {
+    const journey = journeyRef.current;
+    const stage = stageRef.current;
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!journey || !stage || !canvas || !context) return;
 
-    const linePosition = 8 + (timeline.clientHeight - 16) * progress;
-    const timelineTop = timeline.getBoundingClientRect().top;
-    const reachedStep = markerRefs.current.reduce((lastReached, marker, index) => {
-      if (!marker) return lastReached;
-      const markerCenter = marker.getBoundingClientRect().top - timelineTop + marker.offsetHeight / 2;
-      return markerCenter <= linePosition ? index : lastReached;
-    }, 0);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
 
-    setActiveStep((current) => (current === reachedStep ? current : reachedStep));
-  });
+    let width = 0;
+    let height = 0;
+    let camera = 0;
+    let animationFrame = 0;
+    let previousActiveStep = -1;
+    const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 2);
+    const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+    const resize = () => {
+      width = stage.clientWidth;
+      height = stage.clientHeight;
+      const ratio = pixelRatio();
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    const bend = (z: number) => 13 * Math.sin(z / 65);
+    type Point = [number, number, number] | null;
+    const project = (x: number, z: number, y = 0): Point => {
+      const depth = z - camera;
+      if (depth < 2) return null;
+      const focalLength = (height * 0.72) / depth;
+      return [
+        width / 2 + (x + bend(z) - bend(camera)) * focalLength,
+        height * 0.39 + (24 - y) * focalLength,
+        focalLength,
+      ];
+    };
+    const drawLine = (start: Point, end: Point, color: string, lineWidth = 1) => {
+      if (!start || !end) return;
+      context.strokeStyle = color;
+      context.lineWidth = lineWidth;
+      context.beginPath();
+      context.moveTo(start[0], start[1]);
+      context.lineTo(end[0], end[1]);
+      context.stroke();
+    };
+    const drawQuad = (a: Point, b: Point, c: Point, d: Point, color: string) => {
+      if (!a || !b || !c || !d) return;
+      context.fillStyle = color;
+      context.beginPath();
+      context.moveTo(a[0], a[1]);
+      context.lineTo(b[0], b[1]);
+      context.lineTo(c[0], c[1]);
+      context.lineTo(d[0], d[1]);
+      context.closePath();
+      context.fill();
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const renderFrame = (time: number) => {
+      const scrollRange = Math.max(1, journey.offsetHeight - stage.clientHeight);
+      const journeyTop = journey.getBoundingClientRect().top + window.scrollY;
+      const rawProgress = clamp(
+        (window.scrollY - journeyTop) / scrollRange,
+        0,
+        1,
+      );
+      const progress = rawProgress;
+      const cameraProgress = progress;
+      camera += (cameraProgress * 400 - camera) * 0.1;
+      context.clearRect(0, 0, width, height);
+
+      const roadColor = document.documentElement.classList.contains('dark') ? '#211b18' : '#f3dfca';
+      const horizon = height * 0.39;
+      const glow = context.createRadialGradient(width / 2, horizon, 0, width / 2, horizon, width * 0.5);
+      glow.addColorStop(0, '#ff79252b');
+      glow.addColorStop(1, '#ff792500');
+      context.fillStyle = glow;
+      context.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < 80; i += 1) {
+        const x = ((i * 137.51) % 1000 / 1000) * width;
+        const y = height * 0.18 + (((i * 73.13) % 1000) / 1000) * height * 0.48;
+        context.fillStyle = `rgba(255,150,75,${0.12 + 0.12 * Math.sin(time * 0.001 + i)})`;
+        context.fillRect(x, y, 1.5, 1.5);
+      }
+
+      for (let z = Math.floor((camera + 650) / 5) * 5; z > camera + 3; z -= 5) {
+        const nextZ = Math.max(camera + 2.1, z - 5);
+        drawQuad(project(-13, z), project(13, z), project(13, nextZ), project(-13, nextZ), roadColor);
+        const nextPoint = project(0, nextZ);
+        for (const side of [-1, 1]) {
+          drawLine(project(side * 13, z), project(side * 13, nextZ), '#ff812a', Math.min(4, (nextPoint?.[2] ?? 0) * 0.25));
+          for (let grid = 1; grid <= 5; grid += 1) {
+            drawLine(project(side * (13 + grid * 13), z), project(side * (13 + grid * 13), nextZ), '#70432635');
+          }
+          drawLine(project(side * 13, z), project(side * 85, z), '#70432635');
+        }
+        if (Math.floor(z / 5) % 4 < 2) {
+          drawQuad(project(-0.35, z), project(0.35, z), project(0.35, nextZ), project(-0.35, nextZ), '#e4a06a');
+        }
+      }
+
+      const currentStep = clamp(Math.round(camera / 100), 0, processSteps.length - 1);
+      cardRefs.current.forEach((card, index) => {
+        if (!card) return;
+        const z = 75 + index * 100;
+        const distance = z - camera;
+        const side = index % 2 === 0 ? -1 : 1;
+        const anchor = project(side * 15, z);
+        const position = project(side * (width < 650 ? 13 : 33), z, 14);
+        const opacity =
+          distance > 0
+            ? clamp((distance - 8) / 18, 0, 1) * clamp((330 - distance) / 120, 0, 1)
+            : 0;
+        const scale = clamp(75 / Math.max(distance, 1), 0.16, 1.45);
+        if (!position || !anchor || opacity < 0.01) {
+          card.style.opacity = '0';
+          card.style.visibility = 'hidden';
+          return;
+        }
+
+        card.style.visibility = 'visible';
+        const x = clamp(
+          position[0],
+          (card.offsetWidth * scale) / 2 + 10,
+          width - (card.offsetWidth * scale) / 2 - 10,
+        );
+        const y = clamp(
+          position[1],
+          height * 0.29 + (card.offsetHeight * scale) / 2,
+          height * 0.83 - (card.offsetHeight * scale) / 2,
+        );
+        card.style.opacity = String(opacity);
+        card.style.transform = `translate3d(${x - card.offsetWidth / 2}px,${y - card.offsetHeight / 2}px,0) scale(${scale})`;
+        card.style.zIndex = String(10 + Math.round(500 - distance));
+
+        context.save();
+        context.globalAlpha = opacity;
+        context.shadowBlur = 18;
+        context.shadowColor = '#ff7925';
+        context.fillStyle = '#ff842d';
+        context.beginPath();
+        const cardBottom = y + (card.offsetHeight * scale) / 2;
+        drawLine(anchor, [x, cardBottom, 1], '#ff842d', 2);
+        context.ellipse(anchor[0], anchor[1], Math.min(24, anchor[2] * 1.8), Math.min(8, anchor[2] * 0.6), 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      });
+
+      if (currentStep !== previousActiveStep) {
+        previousActiveStep = currentStep;
+        setActiveStep(currentStep);
+        if (hintRef.current) {
+          hintRef.current.textContent = `↓ ${String(currentStep + 1).padStart(2, '0')} / 05 · ${processSteps[currentStep].title.toUpperCase()}`;
+        }
+      }
+      if (fillRef.current) fillRef.current.style.width = `${progress * 100}%`;
+      animationFrame = window.requestAnimationFrame(renderFrame);
+    };
+
+    animationFrame = window.requestAnimationFrame(renderFrame);
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  const navigateToStep = (index: number) => {
+    const journey = journeyRef.current;
+    const stage = stageRef.current;
+    if (!journey || !stage) return;
+    const journeyTop = journey.getBoundingClientRect().top + window.scrollY;
+    const scrollRange = journey.offsetHeight - stage.clientHeight;
+    const target =
+      journeyTop +
+      scrollRange * (index / (processSteps.length - 1));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: target, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  };
 
   return (
-    <section className="bg-base-2 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Our Process"
-            title={<>A Clear Path to <em className="font-display italic text-accent">Better Performance.</em></>}
-            description="A proven sequence that removes guesswork and keeps every month of work moving in the same direction."
-          />
-        </Reveal>
-        <div className="relative mt-14">
-          <div aria-hidden className="absolute left-[19px] top-2 h-[calc(100%-16px)] w-px bg-hair md:left-1/2" />
-          <motion.div
-            aria-hidden
-            className="absolute left-[19px] top-2 h-[calc(100%-16px)] w-px origin-top bg-accent shadow-[0_0_10px_2px_var(--accent)] md:left-1/2"
-            style={{ scaleY: scrollYProgress }}
-          />
-          <div ref={timelineRef} className="space-y-10">
-            {processSteps.map((step, i) => (
-              <Reveal key={step.num} delay={i * 0.05}>
-                <div className={`relative flex gap-6 md:w-1/2 ${i % 2 === 1 ? 'md:ml-auto md:pl-14' : 'md:pr-14 md:text-right'}`}>
-                  <span
-                    ref={(marker) => {
-                      markerRefs.current[i] = marker;
-                    }}
-                    className={`absolute top-1 flex h-10 w-10 items-center justify-center rounded-full border text-xs font-bold transition-all duration-500 ease-out ${
-                      i <= activeStep
-                        ? 'border-accent bg-accent text-[#F8FAFC] shadow-[0_0_24px_-4px_var(--accent)]'
-                        : 'border-hair bg-card text-accent'
-                    } ${
-                      i % 2 === 1 ? 'left-[-21px] md:-left-5' : 'md:-right-5 md:left-auto'
-                    } left-0`}
-                    style={i % 2 === 1 ? {} : { right: undefined }}
-                  >
-                    {step.num}
-                  </span>
-                  <div className="ml-14 md:ml-0">
-                    <h3 className={`text-lg font-bold transition-colors duration-500 ${i <= activeStep ? 'text-accent' : 'text-primary'}`}>
-                      {step.title}
-                    </h3>
-                    <p className={`mt-1 text-sm leading-relaxed transition-colors duration-500 ${i <= activeStep ? 'text-primary' : 'text-muted'}`}>
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+    <>
+      <section ref={journeyRef} className="process-journey" aria-labelledby="process-heading">
+        <div ref={stageRef} className="process-stage">
+          <canvas ref={canvasRef} className="process-canvas" aria-hidden="true" />
+          <header className="process-heading">
+            <p className="process-eyebrow">Our Process</p>
+            <h2 id="process-heading">
+              A Clear Path to <em>Better Performance.</em>
+            </h2>
+            <p className="process-intro">
+              A proven sequence that removes guesswork and keeps every month of work moving in the same direction.
+            </p>
+          </header>
+          <div className="process-cards">
+            {processSteps.map((step, index) => {
+              const StepIcon = [Search, Gauge, PenLine, Wrench, ArrowRight][index];
+              return (
+                <article
+                  key={step.num}
+                  ref={(element) => {
+                    cardRefs.current[index] = element;
+                  }}
+                  className="process-milestone"
+                  aria-label={`Step ${index + 1}: ${step.title}`}
+                >
+                  <StepIcon aria-hidden="true" className="process-milestone-icon" />
+                  <p className="process-milestone-step">Step {step.num}</p>
+                  <h3>{step.title}</h3>
+                  <p className="process-milestone-description">{step.description}</p>
+                </article>
+              );
+            })}
           </div>
+          {/* <div className="process-hud">
+            <span ref={hintRef} className="process-hint">↓ Scroll to explore</span>
+            <div className="process-track" aria-hidden="true">
+              <div ref={fillRef} className="process-fill" />
+            </div>
+            <nav className="process-nav" aria-label="Process steps">
+              {processSteps.map((step, index) => (
+                <button
+                  key={step.num}
+                  type="button"
+                  aria-label={`Go to ${step.title}`}
+                  aria-current={activeStep === index ? 'step' : undefined}
+                  className={activeStep === index ? 'active' : ''}
+                  onClick={() => navigateToStep(index)}
+                >
+                  {step.num}
+                </button>
+              ))}
+            </nav>
+          </div> */}
         </div>
-      </div>
-    </section>
+      </section>
+      <section className="process-destination">
+        <p className="process-eyebrow">The Destination</p>
+        <h2>Built for <em>continuous growth.</em></h2>
+        <p>Every step brings your website closer to better performance.</p>
+      </section>
+    </>
   );
 }
 
@@ -359,14 +589,15 @@ function CaseStudiesSection() {
         <StaggerGroup className="mt-12 grid gap-6 lg:grid-cols-3">
           {caseStudies.map((cs) => (
             <StaggerItem key={cs.title}>
-              <div className="group flex h-full flex-col rounded-2xl border border-hair bg-card p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-accent/50">
+              <DepthScene>
+              <div className={`group flex flex-col ${benefitsStyle.card}`}>
                 <span className="inline-flex w-fit rounded-full border border-hair px-3 py-1 text-xs font-semibold text-muted">
                   {cs.industry}
                 </span>
                 <h3 className="mt-4 text-lg font-bold leading-snug text-primary">{cs.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted"><span className="font-semibold text-primary">Challenge — </span>{cs.challenge}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted"><span className="font-semibold text-primary">Strategy — </span>{cs.strategy}</p>
-                <ul className="mt-4 space-y-1.5">
+                <ul className={`${benefitsStyle.results} mt-4 space-y-1.5`}>
                   {cs.improvements.map((imp) => (
                     <li key={imp} className="flex items-center gap-2 text-sm font-medium text-accent">
                       <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
@@ -379,6 +610,7 @@ function CaseStudiesSection() {
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
+            </DepthScene>
             </StaggerItem>
           ))}
         </StaggerGroup>
@@ -422,8 +654,9 @@ function PricingPreview() {
         <StaggerGroup className="mt-12 grid gap-6 lg:grid-cols-3">
           {plans.map((plan) => (
             <StaggerItem key={plan.id}>
+              <DepthScene>
               <div
-                className={`relative flex h-full flex-col rounded-2xl border p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 ${
+                className={`${benefitsStyle.card} flex flex-col ${
                   plan.recommended
                     ? 'border-accent/60 bg-card shadow-[0_0_40px_-12px_var(--accent)]'
                     : 'border-hair bg-card hover:border-accent/50'
@@ -436,7 +669,7 @@ function PricingPreview() {
                 )}
                 <h3 className="text-lg font-bold text-primary">{plan.name}</h3>
                 <p className="mt-1 min-h-[40px] text-sm text-muted">{plan.description}</p>
-                <p className="mt-4">
+                <p className={`${benefitsStyle.price} mt-4`}>
                   <span className="text-4xl font-extrabold text-primary">${plan.monthly}</span>
                   <span className="text-sm text-muted">/month</span>
                 </p>
@@ -452,6 +685,7 @@ function PricingPreview() {
                   View Plan
                 </CTAButton>
               </div>
+            </DepthScene>
             </StaggerItem>
           ))}
         </StaggerGroup>
@@ -477,7 +711,7 @@ function FAQ() {
           />
         </Reveal>
         <Reveal delay={0.1} className="mt-12">
-          <FaqAccordion items={homeFaqs} />
+          <FaqAccordion items={homeFaqs} className={benefitsStyle.faq} />
         </Reveal>
       </div>
     </section>

@@ -10,7 +10,7 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, description, children, className }: PageHeroProps) {
   return (
-    <section className={`relative overflow-hidden bg-base pb-16 pt-32 md:pb-24 md:pt-44 ${className || ''}`}>
+    <section className={`motion-hero relative overflow-hidden bg-base pb-16 pt-32 md:pb-24 md:pt-44 ${className || ''}`}>
       <div
         aria-hidden
         className="glow-spot pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full"

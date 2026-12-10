@@ -17,7 +17,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-base pb-20 pt-32 md:pb-24 md:pt-44">
+      <section className="motion-hero relative overflow-hidden bg-base pb-20 pt-32 md:pb-24 md:pt-44">
         <div aria-hidden className="glow-spot pointer-events-none absolute -top-40 right-[-160px] h-[480px] w-[640px] rounded-full" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>
@@ -64,7 +64,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
               const Icon = icons[i % icons.length];
               return (
                 <StaggerItem key={p}>
-                  <div className="flex h-full items-start gap-4 rounded-xl border border-hair bg-card p-6">
+                  <div className="motion-card flex h-full items-start gap-4 rounded-xl border border-hair bg-card p-6">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
                       <Icon className="h-4 w-4" />
                     </span>
@@ -89,7 +89,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
           <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2">
             {service.approach.map((a, i) => (
               <StaggerItem key={a.title}>
-                <div className="h-full rounded-2xl border border-hair bg-card p-8">
+                <div className="motion-card h-full rounded-2xl border border-hair bg-card p-8">
                   <span className="font-display text-3xl italic text-accent/50">0{i + 1}</span>
                   <h3 className="mt-3 text-lg font-bold text-primary">{a.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{a.description}</p>
@@ -112,7 +112,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
           <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {service.features.map((f) => (
               <StaggerItem key={f.title}>
-                <div className="h-full rounded-2xl border border-hair bg-card p-7 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-accent/50">
+                <div className="motion-card h-full rounded-2xl border border-hair bg-card p-7 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-accent/50">
                   <CheckCircle2 className="h-5 w-5 text-accent" />
                   <h3 className="mt-4 font-bold text-primary">{f.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{f.description}</p>
@@ -153,7 +153,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
             <div className="mt-10 space-y-3">
               {service.benefits.map((b, i) => (
                 <Reveal key={b} delay={i * 0.05}>
-                  <div className="flex items-start gap-3 rounded-xl border border-hair bg-card p-5">
+                  <div className="motion-card flex items-start gap-3 rounded-xl border border-hair bg-card p-5">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                     <p className="text-sm font-medium leading-relaxed text-primary">{b}</p>
                   </div>
@@ -168,7 +168,7 @@ export function ServicePageClient({ service }: { service: ServicePageData }) {
       <section className="bg-base py-20 md:py-28">
         <div className="mx-auto max-w-4xl px-5 md:px-8">
           <Reveal>
-            <div className="rounded-2xl border border-hair bg-card p-8 md:p-10">
+            <div className="motion-card rounded-2xl border border-hair bg-card p-8 md:p-10">
               <span className="inline-flex rounded-full border border-hair px-3 py-1 text-xs font-semibold text-muted">
                 Sample Case Study · {service.caseStudy.industry}
               </span>
