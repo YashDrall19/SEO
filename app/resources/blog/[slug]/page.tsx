@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CalendarDays, Clock, User, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CTAButton } from '@/components/ui/cta-button';
 import { Reveal } from '@/components/motion-primitives';
 import { blogPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
-import { servicePages } from '@/lib/services';
+import { solutions } from '@/lib/services';
 
 interface Props {
   params: { slug: string };
@@ -27,19 +27,18 @@ export function generateMetadata({ params }: Props): Metadata {
       type: 'article',
       title: post.title,
       description: post.excerpt,
-      publishedTime: post.date,
       images: [{ url: post.image, alt: post.imageAlt }],
     },
   };
 }
 
 const relevantService: Record<string, string> = {
-  'SEO Guides': 'seo-optimization',
+  'SEO Guides': 'advanced-seo-tools',
   'Website Performance': 'website-optimization',
   'Technical SEO': 'technical-seo',
   'Blog Optimization': 'blog-optimization',
   'Content Strategy': 'blog-optimization',
-  'Digital Growth': 'seo-optimization',
+  'Digital Growth': 'track-and-improve',
 };
 
 export default function BlogArticlePage({ params }: Props) {
@@ -47,7 +46,7 @@ export default function BlogArticlePage({ params }: Props) {
   if (!post) notFound();
 
   const related = getRelatedPosts(post.slug);
-  const service = servicePages.find((s) => s.slug === relevantService[post.category]) ?? servicePages[0];
+  const service = solutions.find((s) => s.slug === relevantService[post.category]) ?? solutions[0];
   const tocId = (i: number) => `section-${i}`;
 
   return (
@@ -64,11 +63,6 @@ export default function BlogArticlePage({ params }: Props) {
           <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-primary md:text-5xl">
             {post.title}
           </h1>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-            <span className="inline-flex items-center gap-2"><User className="h-4 w-4" />{post.author}</span>
-            <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4" />{post.date}</span>
-            <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4" />{post.readingTime}</span>
-          </div>
         </div>
       </header>
 
@@ -117,15 +111,14 @@ export default function BlogArticlePage({ params }: Props) {
             ))}
 
             <div className="motion-card rounded-2xl border border-accent/40 bg-card p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Relevant Service</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Related solution</p>
               <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-primary">
-                Need help with <em className="font-display italic text-accent">{service.name.toLowerCase()}?</em>
+                {service.name}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{service.tagline}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{service.description}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <CTAButton href={`/solutions/${service.slug}`} variant="primary">
-                  Explore {service.name}
-                  <ArrowRight className="h-4 w-4" />
+                  Explore solution
                 </CTAButton>
                 <CTAButton href="/contact" variant="outline">Talk to Us</CTAButton>
               </div>

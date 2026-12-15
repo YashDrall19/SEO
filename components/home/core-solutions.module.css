@@ -1,41 +1,48 @@
 .journey { position: relative; color: var(--foreground); background: var(--background); }
 .sticky { background: radial-gradient(ellipse at 72% 54%, var(--glow), transparent 75%), var(--background-secondary); }
 .shell { position: relative; width: min(1200px, 90%); margin: auto; padding: 6rem 0 3rem; }
-.header span { color: var(--accent-ink); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
 .header h2 { margin: 8px 0; font-size: clamp(26px, 3.4vw, 49px); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; }
 .header em { color: var(--accent-ink); font-family: var(--font-playfair), Georgia, serif; font-weight: 400; }
 .header p, .copy p { color: var(--foreground-muted); line-height: 1.5; }
-.header p { font-size: 14px; }
+.eyebrow { color: var(--accent-ink); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.header p { max-width: 78ch; font-size: 14px; }
+.header p:first-of-type { color: var(--foreground); font-weight: 600; margin-bottom: 4px; }
 .scene { position: relative; isolation: isolate; }
 .stage { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 5%; padding: 4rem 0; }
 .copy { position: relative; isolation: isolate; padding-left: 4%; }
 .number { position: absolute; top: -.49em; left: 0; z-index: -1; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--accent-ink) 40%, transparent); font-size: clamp(64px, 10vw, 150px); font-weight: 700; line-height: .8; letter-spacing: -.09em; }
 .copy h3 { font-size: clamp(36px, 5.6vw, 80px); line-height: 1; letter-spacing: -.055em; font-weight: 700; }
-.copy p { margin: 1rem 0; max-width: 390px; font-size: clamp(14px, 1.4vw, 19px); }
-.copy ul { display: flex; flex-wrap: wrap; gap: 6px; }
-.copy li { border: 1px solid var(--border); border-radius: 30px; padding: 4px 10px; color: var(--accent-ink); font-size: 12px; }
-.copy a { display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem; color: var(--accent-ink); font-weight: 600; }
-.copy a:hover { text-decoration: underline; }
-.art { width: 100%; max-height: 50svh; object-fit: contain; filter: drop-shadow(0 30px 35px #0008); }
-.journey[data-animated=true] { height: 450svh; }
+.copy p { margin: 1rem 0; max-width: 46ch; font-size: clamp(14px, 1.4vw, 19px); }
+.art {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(64%, 36svh, 310px);
+  aspect-ratio: 1;
+  border-radius: 28%;
+  border: 1px solid #ffbd83;
+  background: linear-gradient(145deg, #cb783e, #85411d 52%, #482417);
+  color: #ffe4bf;
+  box-shadow: 0 5px 0 #925130, 0 10px 0 #542a16, 0 35px 40px -16px #44200d66;
+  transform: perspective(800px) rotateX(12deg) rotateY(-17deg);
+}
+.art svg { filter: drop-shadow(0 4px 2px #492413); }
 .journey[data-animated=true] .sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .journey[data-animated=true] .shell { height: 100%; display: flex; flex-direction: column; padding-bottom: 4svh; }
 .journey[data-animated=true] .scene { flex: 1; perspective: 1000px; perspective-origin: 55% 50%; }
 .journey[data-animated=true] .stage { position: absolute; inset: 0; padding: 0; transform-origin: 55% 50%; }
 .stage[aria-hidden=true] { pointer-events: none; }
-.nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; z-index: 3; }
-.nav button { text-align: left; align-self: start; color: var(--foreground-muted); font-size: 12px; }
-.nav button[aria-current] { color: var(--foreground); }
-.nav b { color: var(--accent-ink); margin-right: 4px; }
-.track { display: block; height: 2px; margin-bottom: 10px; background: var(--border); }
-.track i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+@media (min-width: 760px) and (max-height: 760px) {
+  .header h2 { font-size: clamp(26px, 4.8svh, 36px); }
+  .number { font-size: 10svh; }
+  .copy h3 { font-size: 7svh; }
+  .copy p { font-size: 16px; }
+}
 @media (max-width: 759px) {
   .shell { padding-top: 5.5rem; }
-  .stage { grid-template-columns: 1fr; align-content: center; gap: 1rem; }
-  .art { grid-row: 1; max-height: 22svh; }
+  .header p { font-size: 13px; }
+  .stage { grid-template-columns: 1fr; align-content: center; gap: 3rem; }
+  .art { grid-row: 1; width: min(40%, 18svh); }
   .copy { padding-left: 0; }
   .copy p { margin: 8px 0; }
-  .nav { gap: 6px; }
-  .nav button { font-size: 10px; }
-  .nav b { display: block; }
 }

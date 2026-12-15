@@ -36,12 +36,12 @@ export function Navbar() {
         }`}
       >
         <div className="flex h-12 items-center justify-between gap-3 md:h-[68px]">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Optivance home">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="RankPilot home">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-[#F8FAFC] shadow-[0_6px_20px_-8px_var(--accent)] md:h-10 md:w-10">
               <Circle className="h-4 w-4 fill-current md:h-5 md:w-5" />
             </span>
             <span className="font-display text-lg font-semibold tracking-tight text-primary sm:text-xl">
-              Optivance
+              RankPilot
             </span>
           </Link>
 

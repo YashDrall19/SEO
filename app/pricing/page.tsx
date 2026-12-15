@@ -1,42 +1,30 @@
-import type { Metadata } from 'next';
 import { PageHero, Italic } from '@/components/layout/page-hero';
 import { PricingPlans } from '@/components/pricing-plans';
-import { AuditCTA } from '@/components/audit-cta';
-import { Reveal } from '@/components/motion-primitives';
+import { StaggerGroup, Reveal } from '@/components/motion-primitives';
+import { FaqAccordion } from '@/components/faq-accordion';
+import { homeFaqs } from '@/lib/content';
 
-export const metadata: Metadata = {
-  title: 'Pricing — SEO & Website Optimization Plans',
-  description:
-    'Transparent monthly and annual plans for SEO optimization, website performance, content optimization and technical SEO. Compare Starter, Growth and Premium plans.',
+export const metadata = {
+  title: 'Pricing | Free, Pro and Enterprise',
+  description: 'Compare RankPilot plans, SEO tools, credits and support options.',
   alternates: { canonical: '/pricing' },
 };
 
 export default function PricingPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Pricing"
-        title={<>Invest in Better Performance. <Italic>Grow With Confidence.</Italic></>}
-        description="Simple plans that scale with your website. Every tier includes real optimization work, transparent reporting, and a clear roadmap — never a black box."
-      />
-      <PricingPlans />
-      <section className="bg-base-2 py-20 md:py-28">
-        <div className="mx-auto max-w-4xl px-5 md:px-8">
-          <Reveal>
-            <div className="rounded-2xl border border-hair bg-card p-8 md:p-12">
-              <h2 className="text-2xl font-extrabold tracking-tight text-primary md:text-3xl">
-                Not sure which plan fits? <em className="font-display italic text-accent">Start with the audit.</em>
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
-                Request a free audit first — we will show you the biggest opportunities on your website,
-                then recommend the plan that matches the work.
-              </p>
-              <div className="mt-8">
-                <AuditCTA compact />
-              </div>
-            </div>
-          </Reveal>
-        </div>
+      <PageHero eyebrow="Pricing" title={<>Flexible Pricing for <Italic>Every Growth Stage</Italic></>}
+        description="Start free, upgrade anytime." />
+      <section className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
+        <StaggerGroup className="grid gap-6 md:grid-cols-3">
+          <PricingPlans />
+        </StaggerGroup>
+      </section>
+      <section className="bg-base-2 px-5 py-20">
+        <Reveal className="mx-auto max-w-4xl">
+          <h2 className="mb-8 text-3xl font-bold">Plans and support</h2>
+          <FaqAccordion items={homeFaqs.filter(item => /free|plan/i.test(item.question))} />
+        </Reveal>
       </section>
     </>
   );

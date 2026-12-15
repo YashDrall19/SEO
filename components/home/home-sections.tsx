@@ -11,7 +11,8 @@ import { TestimonialCarousel } from '@/components/testimonial-carousel';
 import { CTAButton } from '@/components/ui/cta-button';
 import { stats } from '@/lib/site';
 import { caseStudies, testimonials, homeFaqs } from '@/lib/content';
-import { plans } from '@/lib/pricing';
+import { PricingPlans } from '@/components/pricing-plans';
+import { workflow, serviceCards } from '@/lib/services';
 import Link from 'next/link';
 import Image from 'next/image';
 import { DepthScene } from './depth-scene';
@@ -24,38 +25,8 @@ const marqueeItems = [
   'Blog Optimization', 'Organic Growth', 'Performance Optimization', 'Digital Strategy',
 ];
 
-const trustLogos = ['VERTEX', 'Brightline', 'NORDIK', 'Alta&Co', 'MERIDIAN', 'Kitehouse'];
-
-const serviceCards = [
-  {
-    icon: Search,
-    title: 'SEO Optimization',
-    description: 'Make your website impossible for the right customers to miss in search results.',
-    points: ['Keyword strategy', 'On-page SEO', 'Metadata optimization', 'Internal linking'],
-    href: '/solutions/seo-optimization',
-  },
-  {
-    icon: Gauge,
-    title: 'Website Optimization',
-    description: 'A faster, smoother website that ranks better and converts more visitors.',
-    points: ['Speed optimization', 'Core Web Vitals', 'Image optimization', 'Mobile experience'],
-    href: '/solutions/website-optimization',
-  },
-  {
-    icon: PenLine,
-    title: 'Blog & Content Optimization',
-    description: 'Turn the articles you already have into a reliable source of organic traffic.',
-    points: ['Blog SEO', 'Content audits', 'Keyword mapping', 'Content refreshes'],
-    href: '/solutions/blog-optimization',
-  },
-  {
-    icon: Wrench,
-    title: 'Technical SEO',
-    description: 'Fix the invisible foundation that decides whether your SEO can succeed at all.',
-    points: ['Crawlability & indexing', 'Sitemap optimization', 'Schema markup', 'Technical audits'],
-    href: '/solutions/technical-seo',
-  },
-];
+// Brand SVGs from gilbarbara/logos via @iconify-json/logos 1.2.21.
+const trustLogos = ['Google', 'Microsoft', 'Shopify', 'WordPress', 'Meta', 'Adobe'];
 
 const benefits = [
   {
@@ -95,12 +66,13 @@ export function HomeSections() {
       <ServiceMarquee items={marqueeItems} />
       <CoreSolutions />
       <WhyChooseUs />
-      <Process />
+      {/* <Process /> */}
       <Introduction />
       <Statistics />
-      <CaseStudiesSection />
-      <Testimonials />
+      <Industries />
       <PricingPreview />
+      <Testimonials />
+      <CaseStudiesSection />
       <FAQ />
       <FinalCTA />
     </>
@@ -113,11 +85,18 @@ function TrustStrip() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <p className="text-center text-sm font-medium text-muted">
-            Helping ambitious businesses build a stronger digital presence.
+            Trusted by Businesses Worldwide.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-5 opacity-60">
             {trustLogos.map((logo) => (
-              <span key={logo} className="text-lg font-extrabold tracking-wide text-muted" aria-label={`${logo} wordmark`}>
+              <span key={logo} className="inline-flex items-center gap-2 text-lg font-extrabold tracking-wide text-muted">
+                <Image
+                  src={`/trust-logos/${logo.toLowerCase()}.svg`}
+                  alt=""
+                  width={24}
+                  height={24}
+                  className={`h-6 w-6 object-contain ${logo === 'WordPress' ? 'dark:invert' : ''}`}
+                />
                 {logo}
               </span>
             ))}
@@ -128,7 +107,7 @@ function TrustStrip() {
   );
 }
 
-function Introduction() {
+export function Introduction() {
   return (
     <section className="bg-base py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
@@ -182,13 +161,11 @@ function Introduction() {
   );
 }
 
-const solutionArt = ['search', 'performance', 'content', 'technical'];
-
 function CoreSolutions() {
   const section = useRef<HTMLElement>(null);
   const [position, setPosition] = useState(0);
   const [animated, setAnimated] = useState(false);
-  const last = serviceCards.length - 1;
+  const last = workflow.length - 1;
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 740px), (prefers-reduced-motion: no-preference) and (min-width: 760px) and (min-height: 640px)');
@@ -214,27 +191,22 @@ function CoreSolutions() {
     };
   }, [animated, last]);
 
-  function navigate(index: number) {
-    const el = section.current;
-    if (!el) return;
-    const top = window.scrollY + el.getBoundingClientRect().top;
-    window.scrollTo({ top: top + (el.offsetHeight - el.children[0].clientHeight) * index / last, behavior: 'smooth' });
-  }
-
   return (
-    <section ref={section} className={styles.journey} data-animated={animated} aria-labelledby="core-heading">
+    <section ref={section} className={styles.journey} data-animated={animated} aria-labelledby="core-heading"
+      style={animated ? { height: `${100 + last * 87.5}svh` } : undefined}>
       <div className={styles.sticky}><div className={styles.shell}>
         <header className={styles.header}>
-          <span>Core Solutions</span>
-          <h2 id="core-heading">Everything Your Website Needs to <em>Grow.</em></h2>
-          <p>Four focused disciplines, one coordinated program. Each service strengthens the others.</p>
+          <span className={styles.eyebrow}>How RankPilot Works</span>
+          <h2 id="core-heading">Not Just Another AI Chatbot.<br /><em>A Complete SEO Growth Platform.</em></h2>
+          <p>ChatGPT and Claude can generate text. RankPilot helps you build search visibility.</p>
+          <p>Follow six steps to understand your audience, publish across platforms, and use ranking data to grow organic traffic.</p>
         </header>
         <div className={styles.scene}>
-          {serviceCards.map((card, i) => {
+          {workflow.map((card, i) => {
             const d = i - position;
             const active = !animated || Math.round(position) === i;
             return (
-              <article key={card.href} className={styles.stage} aria-hidden={!active} style={animated ? {
+              <article key={card.title} className={styles.stage} aria-hidden={!active} style={animated ? {
                 transform: `translate3d(${d * 75}px,${d * 24}px,${-d * (d > 0 ? 1500 : 850)}px) rotateY(${d * 8}deg)`,
                 opacity: Math.max(0, 1 - Math.abs(d) * 1.08),
                 visibility: Math.abs(d) >= 1 ? 'hidden' : 'visible',
@@ -242,23 +214,17 @@ function CoreSolutions() {
                 zIndex: active ? 2 : 1,
               } : undefined}>
                 <div className={styles.copy}>
-                  <span className={styles.number} aria-hidden="true">0{i + 1}</span>
+                  <span className={styles.number} aria-hidden="true">{i + 1}</span>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>
-                  <ul>{card.points.map(point => <li key={point}>{point}</li>)}</ul>
-                  <Link href={card.href} tabIndex={active ? undefined : -1}>Explore service <ArrowRight size={16} /></Link>
                 </div>
-                <Image src={`/core-solutions/${solutionArt[i]}.svg`} alt="" width={600} height={440} className={styles.art} />
+                <div className={styles.art} aria-hidden="true">
+                  <card.icon size="55%" strokeWidth={1.5} />
+                </div>
               </article>
             );
           })}
         </div>
-        {/* {animated && <nav className={styles.nav} aria-label="Core solutions">
-          {serviceCards.map((card, i) => <button key={card.href} onClick={() => navigate(i)} aria-current={Math.round(position) === i ? 'step' : undefined}>
-            <span className={styles.track}><i style={{ transform: `scaleX(${Math.max(0, Math.min(1, position - i + 1))})` }} /></span>
-            <b>0{i + 1}</b> {card.title}
-          </button>)}
-        </nav>} */}
       </div></div>
     </section>
   );
@@ -275,16 +241,16 @@ function WhyChooseUs() {
             description="Rankings are a means, not the goal. Everything we do ladders up to real business outcomes."
           />
         </Reveal>
-        <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <StaggerGroup className="mt-8 grid grid-cols-2 gap-3 md:mt-12 md:gap-6 lg:grid-cols-4">
           {benefits.map((benefit) => (
             <StaggerItem key={benefit.title}>
               <DepthScene>
-                <article className={benefitsStyle.card}>
+                <article className={`${benefitsStyle.card} ${benefitsStyle.benefit}`}>
                   <div className={benefitsStyle.relief} aria-hidden="true">
                     <div className={benefitsStyle.tile}><benefit.icon size={34} strokeWidth={1.5} /></div>
                   </div>
-                  <h3 className="mt-5 text-lg font-bold leading-tight text-primary">{benefit.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{benefit.description}</p>
+                  <h3 className="mt-3 text-sm md:mt-5 md:text-lg font-bold leading-tight text-primary">{benefit.title}</h3>
+                  <p className="mt-2 text-xs leading-snug md:mt-3 md:text-sm md:leading-relaxed text-muted">{benefit.description}</p>
                 </article>
               </DepthScene>
             </StaggerItem>
@@ -639,61 +605,62 @@ function Testimonials() {
   );
 }
 
-function PricingPreview() {
+const industries = [
+  { name: 'Businesses', photo: 264636 },
+  { name: 'Agencies', photo: 3184360 },
+  { name: 'Publishers', photo: 4050291 },
+  { name: 'Ecommerce', photo: 5632402 },
+  { name: 'Enterprises', photo: 323780 },
+];
+
+export function Industries() {
   return (
-    <section className="bg-base py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <section className="bg-base-2 px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-7xl">
         <Reveal>
           <SectionHeading
-            eyebrow="Pricing"
-            title={<>Choose the Support Your Business <em className="font-display italic text-accent">Needs.</em></>}
-            description="Placeholder pricing shown — configure your rates in one central file."
+            title="Built for Every Business and Industry"
+            description="From startups to enterprises, RankPilot helps everyone grow."
             align="center"
           />
         </Reveal>
-        <StaggerGroup className="mt-12 grid gap-6 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <StaggerItem key={plan.id}>
-              <DepthScene>
-              <div
-                className={`${benefitsStyle.card} flex flex-col ${
-                  plan.recommended
-                    ? 'border-accent/60 bg-card shadow-[0_0_40px_-12px_var(--accent)]'
-                    : 'border-hair bg-card hover:border-accent/50'
-                }`}
-              >
-                {plan.recommended && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-bold text-[#F8FAFC]">
-                    Recommended
-                  </span>
-                )}
-                <h3 className="text-lg font-bold text-primary">{plan.name}</h3>
-                <p className="mt-1 min-h-[40px] text-sm text-muted">{plan.description}</p>
-                <p className={`${benefitsStyle.price} mt-4`}>
-                  <span className="text-4xl font-extrabold text-primary">${plan.monthly}</span>
-                  <span className="text-sm text-muted">/month</span>
-                </p>
-                <ul className="mt-6 flex-1 space-y-2.5">
-                  {plan.features.slice(0, 5).map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-muted">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <CTAButton href="/pricing" variant={plan.recommended ? 'primary' : 'outline'} className="mt-8 w-full" withArrow={false}>
-                  View Plan
-                </CTAButton>
-              </div>
-            </DepthScene>
+        <StaggerGroup className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-5">
+          {industries.map(({ name, photo }) => (
+            <StaggerItem key={name} className="last:col-span-2 last:w-[48%] last:justify-self-center md:last:col-span-1 md:last:w-full">
+              <figure className="group overflow-hidden rounded-2xl border border-hair bg-card shadow-md">
+                <div className="relative aspect-[2/1] overflow-hidden">
+                  <Image
+                    src={`https://images.pexels.com/photos/${photo}/pexels-photo-${photo}.jpeg?auto=compress&cs=tinysrgb&w=600`}
+                    alt=""
+                    fill
+                    sizes="(max-width: 767px) 45vw, 240px"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="relative -mt-3 rounded-t-xl bg-card px-1 py-3 text-center text-sm font-bold text-primary">
+                  {name}
+                </figcaption>
+              </figure>
             </StaggerItem>
           ))}
         </StaggerGroup>
+      </div>
+    </section>
+  );
+}
+
+function PricingPreview() {
+  return (
+    <section className="bg-base px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-4">
         <Reveal>
-          <div className="mt-10 text-center">
-            <CTAButton href="/pricing" variant="outline">Compare All Plans</CTAButton>
-          </div>
+          <h2 className="text-3xl font-extrabold tracking-tight text-primary">Flexible Pricing for Every Growth Stage</h2>
+          <p className="mb-6 mt-3 text-muted">Start free, upgrade anytime.</p>
+          <CTAButton href="/contact">Start Free Trial</CTAButton>
         </Reveal>
+        <StaggerGroup className="grid gap-5 sm:grid-cols-3 lg:col-span-3">
+          <PricingPlans />
+        </StaggerGroup>
       </div>
     </section>
   );

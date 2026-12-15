@@ -1,9 +1,7 @@
+import { Circle } from 'lucide-react';
+import { servicePages } from '@/lib/services';
 import Link from 'next/link';
-import { Circle, Mail, Phone, MapPin, Linkedin, Twitter, Dribbble } from 'lucide-react';
 import { siteConfig, footerLinks } from '@/lib/site';
-import { AuditCTA } from '@/components/audit-cta';
-
-const socialIcons = [Linkedin, Twitter, Dribbble];
 
 export function Footer() {
   return (
@@ -16,58 +14,21 @@ export function Footer() {
                 <Circle className="h-5 w-5 fill-current" />
               </span>
               <span className="text-[17px] font-extrabold tracking-tight text-primary">
-                Optivance<span className="text-accent">.</span>
+                RankPilot<span className="text-accent">.</span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               {siteConfig.description}
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-muted">
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-accent" /> {siteConfig.email}
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-accent" /> {siteConfig.phone}
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-accent" /> {siteConfig.location}
-              </li>
-            </ul>
-            <div className="mt-5 flex gap-3">
-              {siteConfig.socials.map((s, i) => {
-                const Icon = socialIcons[i];
-                return (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    aria-label={s.label}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-md border border-hair text-muted transition-colors duration-300 hover:border-accent hover:text-accent"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                );
-              })}
-            </div>
+            {siteConfig.email && <a className="mt-4 inline-block text-accent" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}
           </div>
 
-          <FooterCol title="Solutions" links={footerLinks.solutions} />
+          <FooterCol title="Solutions" links={servicePages.map(({ name, slug }) => ({ label: name.replace(/\.$/, ''), href: `/solutions/${slug}` }))} />
           <FooterCol title="Resources" links={footerLinks.resources} />
           <FooterCol title="Company" links={footerLinks.company} />
         </div>
 
-        <div className="mt-12 border-t border-hair pt-10">
-          <AuditCTA compact />
-        </div>
-
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-hair pt-8 text-sm text-muted md:flex-row">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/contact" className="transition-colors hover:text-primary">Privacy Policy</Link>
-            <Link href="/contact" className="transition-colors hover:text-primary">Terms and Conditions</Link>
-          </div>
-        </div>
+        <p className="mt-10 border-t border-hair pt-8 text-sm text-muted">© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
       </div>
     </footer>
   );

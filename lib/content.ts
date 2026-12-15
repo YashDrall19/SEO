@@ -97,61 +97,23 @@ export interface FaqItem {
 
 export const homeFaqs: FaqItem[] = [
   {
-    question: 'What does SEO optimization include?',
-    answer:
-      'Our SEO optimization covers keyword strategy, on-page optimization, metadata titles and descriptions, internal linking architecture, and continuous search visibility monitoring — everything needed to make your pages rank and keep ranking.',
+    question: 'What can I do with RankPilot?',
+    answer: 'Research keywords, create SEO-friendly content, optimize it for search, publish it, and track how it performs.',
   },
   {
-    question: 'How long does SEO improvement take?',
-    answer:
-      'Technical and metadata fixes often show impact within weeks. Meaningful ranking growth for competitive keywords typically takes three to six months of consistent work. SEO compounds — the longer you invest, the stronger the returns become.',
+    question: 'Can I start for free?',
+    answer: 'Yes. The Free plan includes basic SEO tools, limited credits, and community support. Select Get Started to contact the team.',
   },
   {
-    question: 'Do you optimize existing websites?',
-    answer:
-      'Yes — optimizing your existing website is our starting point. Improving pages and content you already have is almost always faster and higher-return than building anything new.',
+    question: 'What does the Pro plan include?',
+    answer: 'Pro costs $29 per month and includes advanced SEO features, unlimited credits, and priority support.',
   },
   {
-    question: 'Can you optimize existing blog articles?',
-    answer:
-      'Absolutely. Blog optimization is one of our core services. We audit your full content library, identify the articles with the most potential, and systematically refresh them with better structure, keywords, and internal links.',
+    question: 'Where can I publish my content?',
+    answer: 'RankPilot supports publishing to WordPress, Shopify, Laravel, and PHP websites. Contact the team to check compatibility with another platform.',
   },
   {
-    question: 'Do you provide monthly support?',
-    answer:
-      'Yes. All of our plans are monthly or annual engagements that include continuous optimization, monitoring, reporting, and support. SEO is not a one-time project — it is an ongoing practice.',
-  },
-  {
-    question: 'How do your premium plans work?',
-    answer:
-      'Plans differ in scope, not in quality. Starter covers the essentials for one website, Growth adds content optimization and priority support for up to three sites, and Premium provides a dedicated expert and a full optimization program. See the pricing page for a full comparison.',
-  },
-  {
-    question: 'Can I request a custom SEO strategy?',
-    answer:
-      'Yes. Our Premium plan includes a custom strategy built around your market, competition, and goals. If you need something beyond the listed plans, contact us and we will scope it with you.',
-  },
-];
-
-export const solutionsFaqs: FaqItem[] = [
-  {
-    question: 'Which service should we start with?',
-    answer:
-      'For most websites, a technical audit comes first — it surfaces the problems that limit everything else. Then we prioritize SEO, content, and performance work by the gaps with the biggest business impact.',
-  },
-  {
-    question: 'Can we combine multiple services?',
-    answer:
-      'Yes, and most clients do. Our Growth and Premium plans combine SEO, content, and performance optimization into one coordinated program, because the services reinforce each other.',
-  },
-  {
-    question: 'How do you report on progress?',
-    answer:
-      'Depending on your plan, you receive monthly, bi-weekly, or weekly reports covering rankings, traffic, technical health, and completed work — always with clear explanations, never a black box.',
-  },
-  {
-    question: 'Do you work with our internal developers?',
-    answer:
-      'Happily. We provide precise, developer-ready specifications and collaborate with internal teams, or implement directly when we have access. Whichever fits your setup.',
+    question: 'Which plan offers dedicated support?',
+    answer: 'The Enterprise plan includes dedicated support, custom solutions, and a service-level agreement. Contact the team to discuss your requirements and pricing.',
   },
 ];

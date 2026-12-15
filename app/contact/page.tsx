@@ -3,9 +3,9 @@ import { PageHero, Italic } from '@/components/layout/page-hero';
 import { ContactPageClient } from '@/components/contact-page-client';
 
 export const metadata: Metadata = {
-  title: 'Contact — Start Your Website Growth Conversation',
+  title: 'Contact RankPilot',
   description:
-    'Get in touch about SEO optimization, website performance, content optimization or technical SEO. Request a free website audit or send us a message.',
+    'Contact RankPilot about SEO tools, publishing, plan options or a free SEO audit.',
   alternates: { canonical: '/contact' },
 };
 
@@ -14,8 +14,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title={<>Let&apos;s Talk About Your Website&apos;s <Italic>Growth.</Italic></>}
-        description="Ask a question, describe a problem, or request your free website audit. We reply to every message within one business day."
+        title={<>Contact <Italic>RankPilot</Italic></>}
+        description="Ask about a plan, request a free trial or get a free SEO audit."
       />
       <section className="bg-base pt-4 md:pt-8">
         <ContactPageClient />

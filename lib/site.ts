@@ -1,18 +1,9 @@
 export const siteConfig = {
-  name: 'Optivance',
-  tagline: 'SEO & Website Optimization Agency',
-  description:
-    'We help businesses grow their online visibility, improve website performance, and turn valuable content into measurable organic growth.',
-  email: 'hello@optivance.com',
-  phone: '+1 (555) 014-2890',
-  location: 'Remote-first — serving clients worldwide',
-  hours: 'Mon–Fri, 9:00–18:00 (CET)',
-  socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-    { label: 'X / Twitter', href: 'https://www.x.com' },
-    { label: 'Dribbble', href: 'https://www.dribbble.com' },
-  ],
-  url: 'https://www.northpeakgrowth.com',
+  name: 'RankPilot',
+  tagline: 'Your Complete SEO Growth Platform',
+  description: 'RankPilot helps businesses, agencies and creators build search visibility with powerful SEO tools, intelligent insights and effortless publishing - all in one platform.',
+  email: 'info@rankpilot.com',
+  url: 'https://rankpilot.com',
 };
 
 export const navLinks = [
@@ -24,21 +15,14 @@ export const navLinks = [
 ];
 
 export const footerLinks = {
-  solutions: [
-    { label: 'SEO Optimization', href: '/solutions/seo-optimization' },
-    { label: 'Website Optimization', href: '/solutions/website-optimization' },
-    { label: 'Blog Optimization', href: '/solutions/blog-optimization' },
-    { label: 'Technical SEO', href: '/solutions/technical-seo' },
-    { label: 'All Solutions', href: '/solutions' },
-  ],
   resources: [
-    { label: 'Insights Hub', href: '/resources' },
-    { label: 'SEO Guides', href: '/resources?category=SEO+Guides' },
-    { label: 'Website Performance', href: '/resources?category=Website+Performance' },
-    { label: 'Technical SEO', href: '/resources?category=Technical+SEO' },
+    { label: 'All Resources', href: '/resources' },
+    { label: 'Keyword Research', href: '/resources/blog/keyword-research-guide' },
+    { label: 'Technical SEO', href: '/resources/blog/technical-seo-audit-checklist' },
+    { label: 'Internal Linking', href: '/resources/blog/internal-linking-architecture' },
   ],
   company: [
-    { label: 'About Us', href: '/about' },
+    { label: 'About RankPilot', href: '/about' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Contact', href: '/contact' },
     { label: 'Free SEO Audit', href: '/contact' },

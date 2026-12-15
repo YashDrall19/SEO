@@ -2,89 +2,140 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Gauge, PenLine, Search, Wrench } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
-import s from './hero-visual.module.css';
+import { useTheme } from 'next-themes';
+import type { COBEOptions } from 'cobe';
+import { servicePages } from '@/lib/services';
+import styles from './hero-visual.module.css';
 
-const services = [
-  { name: 'SEO Optimization', slug: 'seo-optimization', icon: Search, copy: 'Improve search visibility and attract relevant organic traffic.' },
-  { name: 'Website Performance', slug: 'website-performance-optimization', icon: Gauge, copy: 'Build faster, smoother experiences that keep visitors engaged.' },
-  { name: 'Technical SEO', slug: 'technical-seo', icon: Wrench, copy: 'Resolve crawlability, indexing and technical performance issues.' },
-  { name: 'Blog & Content Optimization', slug: 'blog-and-content-optimization', icon: PenLine, copy: 'Turn useful content into measurable organic growth.' },
-];
+type Palette = Pick<COBEOptions, 'dark' | 'diffuse' | 'mapBrightness' | 'mapBaseBrightness' | 'baseColor' | 'markerColor' | 'glowColor'>;
 
-const connectors = [
-  'M180 100 Q330 100 500 245',
-  'M180 390 Q330 390 500 245',
-  'M820 100 Q670 100 500 245',
-  'M820 390 Q670 390 500 245',
-];
+const palettes: Record<'light' | 'dark', Palette> = {
+  light: {
+    dark: 0, diffuse: .48, mapBrightness: 1.65, mapBaseBrightness: .045,
+    baseColor: [.91, .88, .84], markerColor: [.98, .45, .09], glowColor: [.5, .42, .36],
+  },
+  dark: {
+    dark: 1, diffuse: 1.9, mapBrightness: 5.2, mapBaseBrightness: .08,
+    baseColor: [1, .57, .25], markerColor: [1, .91, .63], glowColor: [.9, .36, .09],
+  },
+};
 
-export function HeroVisual() {
-  const [active, setActive] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const phone = useRef<HTMLDivElement>(null);
+function Globe({ active }: { active: number | null }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const pointer = useRef({ x: 0, y: 0 });
   const reduced = useReducedMotion();
-  const current = selected ?? active;
-  useEffect(() => {
-    if (reduced || selected !== null) return;
-    const timer = window.setInterval(() => setActive(i => (i + 1) % services.length), 2400);
-    return () => window.clearInterval(timer);
-  }, [reduced, selected]);
+  const { resolvedTheme } = useTheme();
+  const palette = useRef(palettes.dark);
 
-  function side(start: number) {
-    return <div className={s.side}>{services.slice(start, start + 2).map((item, offset) => (
-      <Link className={s.service} key={item.slug} href={`/solutions/${item.slug}`}
-        onPointerEnter={() => setSelected(start + offset)} onPointerLeave={() => setSelected(null)}
-        onFocus={() => setSelected(start + offset)} onBlur={() => setSelected(null)}>
-        <span className={s.symbol}><item.icon aria-hidden /></span>
-        <h3>{item.name}</h3><p>{item.copy}</p>
-      </Link>
-    ))}</div>;
-  }
+  useEffect(() => {
+    palette.current = resolvedTheme === 'light' ? palettes.light : palettes.dark;
+  }, [resolvedTheme]);
+
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element || !(element.getContext('webgl2') || element.getContext('webgl'))) return;
+    let disposed = false;
+    let globe: ReturnType<typeof import('cobe').default> | undefined;
+    let angle = 3.9;
+    let tilt = 0;
+    let turn = 0;
+    let last = performance.now();
+    const ratio = Math.min(window.devicePixelRatio, 2);
+    let size = element.clientWidth * ratio;
+    const resize = new ResizeObserver(() => {
+      size = element.clientWidth * ratio;
+      globe?.resize();
+    });
+    const visibility = new IntersectionObserver(([entry]) => {
+      globe?.toggle(entry.isIntersecting);
+    });
+    resize.observe(element);
+
+    import('cobe').then(({ default: createGlobe }) => {
+      if (disposed) return;
+      globe = createGlobe(element, {
+        devicePixelRatio: ratio, width: size, height: size,
+        phi: angle, theta: .23, mapSamples: 22000,
+        ...palette.current,
+        markers: [
+          { location: [37.77, -122.42], size: .05 },
+          { location: [51.51, -.13], size: .05 },
+          { location: [19.08, 72.88], size: .055 },
+          { location: [1.35, 103.82], size: .045 },
+          { location: [-23.55, -46.63], size: .05 },
+        ],
+        onRender(state) {
+          Object.assign(state, palette.current);
+          const now = performance.now();
+          if (!reduced) {
+            angle += Math.min(now - last, 50) * .00019;
+            turn += (pointer.current.x - turn) * .06;
+            tilt += (pointer.current.y - tilt) * .06;
+          }
+          last = now;
+          state.phi = angle + turn;
+          state.theta = .23 + tilt;
+          state.width = size;
+          state.height = size;
+        },
+      });
+      visibility.observe(element);
+    });
+
+    return () => {
+      disposed = true;
+      visibility.disconnect();
+      resize.disconnect();
+      globe?.destroy();
+    };
+  }, [reduced]);
+
   return (
-    <div>
-      <div className={s.stage}
-        onPointerMove={event => {
-          if (reduced || event.pointerType !== 'mouse') return;
-          const box = event.currentTarget.getBoundingClientRect();
-          phone.current?.style.setProperty('--ry', `${((event.clientX - box.left) / box.width - .5) * 24}deg`);
-          phone.current?.style.setProperty('--rx', `${(.5 - (event.clientY - box.top) / box.height) * 20}deg`);
-        }}
-        onPointerLeave={() => {
-          phone.current?.style.removeProperty('--rx');
-          phone.current?.style.removeProperty('--ry');
-        }}>
-        <svg className={s.connections} aria-hidden viewBox="0 0 1000 490" preserveAspectRatio="none">
-          {connectors.map((d, index) => (
-            <g key={d} data-lit={selected === index}>
-              <path className={s.hitArea} d={d} />
-              <path className={s.dashes} d={d} />
-            </g>
-          ))}
-        </svg>
-        {Array.from({length: 16}, (_, i) => <i aria-hidden key={i} className={s.particle} style={{
-          left: `${25 + i * 17 % 50}%`, top: `${12 + i * 31 % 76}%`, animationDelay: `${-i * .41}s`,
-        }} />)}
-        {side(0)}
-        <div className={s.center} aria-hidden="true">
-          <div className={s.orbit} />
-          <div className={s.float}><div ref={phone} className={s.phone}><div className={s.screen}>
-            <div className={s.notch} />
-            <div className={s['phone-top']}><span>✦</span> ORGANIC TRAFFIC</div>
-            <div className={s['phone-copy']}><strong>48,290</strong><em>+18.4%</em></div>
-            <div className={s.sculpture}>
-              <div className={s.halo} /><div className={s.bars}><i/><i/><i/><i/></div>
-              <svg className={s.arrow} viewBox="0 0 180 120"><path d="M12 104 Q65 95 100 56 L155 12 M124 12H155V43" fill="none" stroke="#ffb875" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </div>
-            <div className={s['phone-bottom']}>{services[current].name}
-              <div className={s.dots}>{services.map((item,i) => <i key={item.slug} className={i === current ? s.active : undefined} />)}</div>
-            </div>
-            <div className={s.homebar} />
-          </div></div></div>
-        </div>
-        {side(2)}
+    <div className={styles.space} aria-hidden="true"
+      onPointerMove={event => {
+        if (event.pointerType !== 'mouse' || reduced) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        pointer.current = {
+          x: (event.clientX - rect.left) / rect.width - .5,
+          y: ((event.clientY - rect.top) / rect.height - .5) * .5,
+        };
+      }}
+      onPointerLeave={() => { pointer.current = { x: 0, y: 0 }; }}
+    >
+      <div className={styles.planet}>
+        <canvas ref={canvas} />
       </div>
+      <div className={styles.orbit}><i /></div>
+      <div className={styles.orbit}><i /></div>
+      {servicePages.map(({ slug, icon: Icon }, index) => (
+        <span key={slug} className={styles.node} data-active={active === index}>
+          <Icon strokeWidth={1.7} />
+        </span>
+      ))}
     </div>
+  );
+}
+
+export function HeroVisual({ children }: { children: React.ReactNode }) {
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <>
+      <div className={styles.intro}>
+        <div className={styles.copy}>{children}</div>
+        <Globe active={active} />
+      </div>
+      <nav className={styles.features} aria-label="RankPilot features">
+        {servicePages.map(({ slug, icon: Icon, name, description }, index) => (
+          <Link key={slug} href={`/solutions/${slug}`} className={styles.feature}
+            onPointerEnter={() => setActive(index)} onPointerLeave={() => setActive(null)}
+            onFocus={() => setActive(index)} onBlur={() => setActive(null)}>
+            <Icon aria-hidden size={24} strokeWidth={1.7} />
+            <strong>{name}</strong>
+            <span>{description}</span>
+          </Link>
+        ))}
+      </nav>
+    </>
   );
 }

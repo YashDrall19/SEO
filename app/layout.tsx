@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/site';
 import './globals.css';
 import './site-motion.css';
 import { MotionMain } from '@/components/layout/motion-main';
@@ -22,28 +23,12 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.northpeakgrowth.com'),
-  title: {
-    default: 'Optivance — SEO & Website Optimization Agency',
-    template: '%s | Optivance',
-  },
-  description:
-    'We help businesses grow their online visibility, improve website performance, and turn valuable content into measurable organic growth.',
-  openGraph: {
-    type: 'website',
-    siteName: 'Optivance',
-    images: [{ url: 'https://bolt.new/static/og_default.png' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: [{ url: 'https://bolt.new/static/og_default.png' }],
-  },
-  alternates: { canonical: '/' },
-};
-
-export const viewport = {
+  metadataBase: new URL(siteConfig.url),
+  title: { default: siteConfig.tagline, template: '%s | RankPilot' },
+  description: siteConfig.description,
+  openGraph: { type: 'website', siteName: siteConfig.name },
   themeColor: '#0F0A0A',
-} as const;
+};
 
 export default function RootLayout({
   children,

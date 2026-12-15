@@ -1,11 +1,13 @@
+import { siteConfig } from '@/lib/site';
 import type { Metadata } from 'next';
+// Globe option: swap the active import below for this one.
 import { HomeHero } from '@/components/home/home-hero';
+// import { HomeHero } from '@/components/home/gallery-hero';
 import { HomeSections } from '@/components/home/home-sections';
 
 export const metadata: Metadata = {
-  title: 'SEO & Website Optimization Agency — Turn Traffic Into Growth',
-  description:
-    'We help businesses grow their online visibility, improve website performance, and turn valuable content into measurable organic growth. Get your free SEO audit.',
+  title: siteConfig.tagline,
+  description: siteConfig.description,
   alternates: { canonical: '/' },
 };
 

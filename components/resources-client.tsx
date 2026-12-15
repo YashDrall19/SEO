@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ArrowRight, CalendarDays, Clock } from 'lucide-react';
+import { Search, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/motion-primitives';
 import { blogPosts, blogCategories, type BlogPost } from '@/lib/blog';
 
@@ -28,8 +28,6 @@ function BlogCard({ post }: { post: BlogPost }) {
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
           <span className="rounded-full border border-hair px-3 py-1 font-semibold text-accent">{post.category}</span>
-          <span className="inline-flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" />{post.date}</span>
-          <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{post.readingTime}</span>
         </div>
         <h3 className="mt-4 text-lg font-bold leading-snug text-primary">{post.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>

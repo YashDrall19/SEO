@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getServicePage } from '@/lib/services';
+import { getServicePage, solutions } from '@/lib/services';
 import { ServicePageClient } from '@/components/service-page-client';
 
 interface Props {
@@ -8,15 +8,15 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return ['seo-optimization', 'website-optimization', 'blog-optimization', 'technical-seo'].map((slug) => ({ slug }));
+  return solutions.map(({ slug }) => ({ slug }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {
   const service = getServicePage(params.slug);
   if (!service) return {};
   return {
-    title: `${service.name} — ${service.tagline}`,
-    description: service.heroDescription,
+    title: service.name,
+    description: service.description,
     alternates: { canonical: `/solutions/${service.slug}` },
   };
 }
