@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { HomeHero } from '@/components/home/home-hero';
 // import { HomeHero } from '@/components/home/gallery-hero';
 import { HomeSections } from '@/components/home/home-sections';
+import { AuditModal } from '@/components/audit-modal';
 
 export const metadata: Metadata = {
   title: siteConfig.tagline,
@@ -16,6 +17,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <HomeSections />
+      <AuditModal />
     </>
   );
 }
