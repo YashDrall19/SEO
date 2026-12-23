@@ -9,15 +9,15 @@ import { blogPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
 import { solutions } from '@/lib/services';
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const post = getPostBySlug(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = getPostBySlug((await params).slug);
   if (!post) return { title: 'Article Not Found' };
   return {
     title: post.title,
@@ -41,8 +41,8 @@ const relevantService: Record<string, string> = {
   'Digital Growth': 'track-and-improve',
 };
 
-export default function BlogArticlePage({ params }: Props) {
-  const post = getPostBySlug(params.slug);
+export default async function BlogArticlePage({ params }: Props) {
+  const post = getPostBySlug((await params).slug);
   if (!post) notFound();
 
   const related = getRelatedPosts(post.slug);

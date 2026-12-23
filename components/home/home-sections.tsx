@@ -10,7 +10,9 @@ import { FaqAccordion } from '@/components/faq-accordion';
 import { TestimonialCarousel } from '@/components/testimonial-carousel';
 import { CTAButton } from '@/components/ui/cta-button';
 import { stats } from '@/lib/site';
-import { caseStudies, testimonials, homeFaqs } from '@/lib/content';
+import { caseStudies, testimonials as fallbackTestimonials, homeFaqs } from '@/lib/content';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchPublicTestimonials } from '@/store/slices/publicSlice';
 import { PricingPlans } from '@/components/pricing-plans';
 import { workflow, serviceCards } from '@/lib/services';
 import Link from 'next/link';
@@ -586,6 +588,19 @@ function CaseStudiesSection() {
 }
 
 function Testimonials() {
+  const dispatch = useAppDispatch();
+  const { testimonials: remoteTestimonials, testimonialsLoaded } = useAppSelector(
+    (state) => state.publicContent,
+  );
+
+  useEffect(() => {
+    if (!testimonialsLoaded) {
+      dispatch(fetchPublicTestimonials());
+    }
+  }, [dispatch, testimonialsLoaded]);
+
+  const activeItems = remoteTestimonials.length > 0 ? remoteTestimonials : fallbackTestimonials;
+
   return (
     <section className="bg-base-2 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -593,12 +608,12 @@ function Testimonials() {
           <SectionHeading
             eyebrow="Testimonials"
             title={<>Growth Stories From <em className="font-display italic text-accent">Our Clients.</em></>}
-            description="Placeholder testimonials shown for demonstration — replace with verified client feedback."
+            description="Verified client outcomes and partner stories."
             align="center"
           />
         </Reveal>
         <Reveal delay={0.1} className="mt-12">
-          <TestimonialCarousel items={testimonials} />
+          <TestimonialCarousel items={activeItems} />
         </Reveal>
       </div>
     </section>

@@ -4,15 +4,15 @@ import { getServicePage, solutions } from '@/lib/services';
 import { ServicePageClient } from '@/components/service-page-client';
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return solutions.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const service = getServicePage(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const service = getServicePage((await params).slug);
   if (!service) return {};
   return {
     title: service.name,
@@ -21,8 +21,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function ServicePage({ params }: Props) {
-  const service = getServicePage(params.slug);
+export default async function ServicePage({ params }: Props) {
+  const service = getServicePage((await params).slug);
   if (!service) notFound();
   return <ServicePageClient service={service} />;
 }

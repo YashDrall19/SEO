@@ -45,7 +45,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-7 lg:flex xl:gap-10">
+          <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((link) => (
               <li key={link.href} className="relative">
                 <Link

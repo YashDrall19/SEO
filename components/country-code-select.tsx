@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import Select, { StylesConfig } from 'react-select';
 import countries from 'world-countries';
 
@@ -67,13 +68,15 @@ type CountryCodeSelectProps = {
 };
 
 export function CountryCodeSelect({ countryName, dialCode, onChange }: CountryCodeSelectProps) {
+  const id = useId();
   const value = countryCodeOptions.find(
     (option) => option.countryName === countryName && option.dialCode === dialCode,
   );
 
   return (
     <Select
-      inputId="audit-country-code"
+      instanceId={id}
+      inputId={`audit-country-code-${id}`}
       aria-label="Search country and country code"
       options={countryCodeOptions}
       value={value}

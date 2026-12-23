@@ -7,11 +7,21 @@ import { AuditForm } from '@/components/audit-form';
 
 export function AuditModal() {
   const [open, setOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setOpen(true), 5000);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (!submitted) return;
+    const closeTimer = window.setTimeout(() => {
+      setOpen(false);
+      setSubmitted(false);
+    }, 2600);
+    return () => window.clearTimeout(closeTimer);
+  }, [submitted]);
 
   useEffect(() => {
     if (!open) return;
@@ -57,11 +67,17 @@ export function AuditModal() {
             >
               <X className="h-4 w-4" />
             </button>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Free SEO audit</p>
-            <h2 id="audit-modal-title" className="mt-2 pr-10 text-2xl font-bold text-primary">Tell us about your business</h2>
-            <p className="mt-2 text-sm text-muted">Complete the two short steps to request your audit.</p>
-            <div className="mt-6">
-              <AuditForm onSubmitted={() => setOpen(false)} />
+            {!submitted && (
+              <>
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Free SEO audit</p>
+                <h2 id="audit-modal-title" className="mt-2 pr-10 text-2xl font-bold text-primary">
+                  Tell us about your business
+                </h2>
+                <p className="mt-2 text-sm text-muted">Complete the two short steps to request your audit.</p>
+              </>
+            )}
+            <div className={submitted ? 'mt-2' : 'mt-6'}>
+              <AuditForm onSubmitted={() => setSubmitted(true)} />
             </div>
           </motion.section>
         </motion.div>

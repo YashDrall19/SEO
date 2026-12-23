@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { industryOptions, subIndustries } from '@/lib/industries';
 import { CountryCodeSelect } from '@/components/country-code-select';
+import { useAppDispatch } from '@/store/hooks';
+import { submitEnquiry } from '@/store/slices/publicSlice';
 
 type AuditFormData = {
   name: string;
@@ -40,6 +42,7 @@ const inputClass =
   'h-11 w-full rounded-md border border-hair bg-base px-4 text-sm text-primary placeholder:text-muted/70 outline-none transition-colors focus:border-accent';
 
 export function AuditForm({ onSubmitted }: AuditFormProps) {
+  const dispatch = useAppDispatch();
   const [form, setForm] = useState<AuditFormData>(initialData);
   const [step, setStep] = useState<1 | 2>(1);
   const [errors, setErrors] = useState<Partial<Record<keyof AuditFormData, string>>>({});
@@ -113,31 +116,25 @@ export function AuditForm({ onSubmitted }: AuditFormProps) {
     const subIndustry = form.subIndustry === 'Other' ? form.subIndustryOther.trim() : form.subIndustry;
 
     try {
-      const response = await fetch('/api/seo-audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      await dispatch(
+        submitEnquiry({
           name: form.name.trim(),
           mobile: form.mobile.trim(),
-          countryName: form.countryName,
-          countryCode: form.countryCode,
+          country_name: form.countryName,
+          country_code: form.countryCode,
           email: form.email.trim(),
           website: form.website.trim(),
           designation: form.designation.trim(),
           industry: form.industry,
-          subIndustry,
+          sub_industry: subIndustry,
+          source: 'audit_form',
         }),
-      });
-
-      if (!response.ok) {
-        const result = await response.json().catch(() => null);
-        throw new Error(result?.error || 'We could not submit your audit request. Please try again.');
-      }
+      ).unwrap();
 
       setSubmitted(true);
       onSubmitted?.();
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'We could not submit your audit request.');
+      setSubmitError(typeof error === 'string' ? error : 'We could not submit your audit request.');
     } finally {
       setSubmitting(false);
     }
@@ -166,11 +163,55 @@ export function AuditForm({ onSubmitted }: AuditFormProps) {
 
   if (submitted) {
     return (
-      <div className="py-8 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-accent" />
-        <h3 className="mt-4 text-xl font-bold text-primary">Audit request received</h3>
-        <p className="mt-2 text-sm text-muted">We’ll review your website and get back to you shortly.</p>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="py-6 text-center"
+      >
+        <div className="relative mx-auto flex h-16 w-16 items-center justify-center">
+          <motion.span
+            initial={{ scale: 0.6, opacity: 0.7 }}
+            animate={{ scale: 1.5, opacity: 0 }}
+            transition={{ duration: 1.2, repeat: Infinity, ease: 'easeOut' }}
+            className="absolute inset-0 rounded-full bg-accent/30"
+          />
+          <motion.div
+            initial={{ scale: 0, rotate: -20 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.05 }}
+            className="relative flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent"
+          >
+            <CheckCircle2 className="h-9 w-9" />
+          </motion.div>
+        </div>
+        <motion.h3
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="mt-5 text-xl font-bold text-primary"
+        >
+          Audit request received
+        </motion.h3>
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted"
+        >
+          We’ve saved your website details and queued your SEO audit.
+        </motion.p>
+        {onSubmitted && (
+          <div className="mx-auto mt-6 h-1 w-44 overflow-hidden rounded-full bg-base-2">
+            <motion.div
+              initial={{ width: '100%' }}
+              animate={{ width: '0%' }}
+              transition={{ duration: 2.5, ease: 'linear' }}
+              className="h-full bg-accent"
+            />
+          </div>
+        )}
+      </motion.div>
     );
   }
 

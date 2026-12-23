@@ -10,7 +10,12 @@ import type { Testimonial } from '@/lib/content';
 export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
   const [order, setOrder] = useState(() => items.map((_, i) => i));
   const [liftingIndex, setLiftingIndex] = useState<number | null>(null);
-  const index = order[0];
+  const index = order[0] ?? 0;
+
+  useEffect(() => {
+    setOrder(items.map((_, i) => i));
+    setLiftingIndex(null);
+  }, [items]);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
   const moving = liftingIndex !== null;
