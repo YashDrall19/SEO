@@ -199,7 +199,7 @@ export function AuditForm({ onSubmitted }: AuditFormProps) {
           transition={{ delay: 0.25 }}
           className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted"
         >
-          We’ve saved your website details and queued your SEO audit.
+          Thank you. Our team has received your website details.
         </motion.p>
         {onSubmitted && (
           <div className="mx-auto mt-6 h-1 w-44 overflow-hidden rounded-full bg-base-2">
@@ -299,6 +299,9 @@ export function AuditForm({ onSubmitted }: AuditFormProps) {
             {form.subIndustry === 'Other' && field('subIndustryOther', 'Other sub industry', true,
               <input id="audit-subIndustryOther" type="text" value={form.subIndustryOther} onChange={set('subIndustryOther')} placeholder="Enter your sub industry" className={inputClass} />,
             )}
+            <p className="text-xs leading-relaxed text-muted">
+              We send the public page URL to Google for this audit. Your contact details stay out of the Google requests.
+            </p>
             {submitError && (
               <p role="alert" className="flex items-center gap-2 text-sm text-red-400">
                 <AlertCircle className="h-4 w-4" /> {submitError}

@@ -23,15 +23,6 @@ export interface ArticleItem {
   created_at: string;
 }
 
-export interface SiteCrawlItem {
-  id: string;
-  root_url: string;
-  status: string;
-  seo_score: number | null;
-  pages_crawled: number;
-  created_at: string;
-}
-
 export interface BrainEntryItem {
   id: string;
   kind: string;
@@ -43,7 +34,6 @@ export interface BrainEntryItem {
 interface WorkspaceState {
   projects: ProjectItem[];
   articles: ArticleItem[];
-  crawls: SiteCrawlItem[];
   brainEntries: BrainEntryItem[];
   loading: boolean;
   error: string | null;
@@ -52,7 +42,6 @@ interface WorkspaceState {
 const initialState: WorkspaceState = {
   projects: [],
   articles: [],
-  crawls: [],
   brainEntries: [],
   loading: false,
   error: null,
@@ -63,15 +52,13 @@ function unwrapList<T>(res: { results?: T[] } | T[]): T[] {
 }
 
 export const fetchWorkspaceOverview = createAsyncThunk('workspace/fetchOverview', async () => {
-  const [projectsRes, articlesRes, crawlsRes] = await Promise.all([
+  const [projectsRes, articlesRes] = await Promise.all([
     apiRequest<{ results?: ProjectItem[] } | ProjectItem[]>('/projects/'),
     apiRequest<{ results?: ArticleItem[] } | ArticleItem[]>('/articles/'),
-    apiRequest<{ results?: SiteCrawlItem[] } | SiteCrawlItem[]>('/seo-audit/crawls/'),
   ]);
   return {
     projects: unwrapList(projectsRes),
     articles: unwrapList(articlesRes),
-    crawls: unwrapList(crawlsRes),
   };
 });
 
@@ -87,13 +74,6 @@ export const switchWorkspaceProject = createAsyncThunk('workspace/switchProject'
     method: 'POST',
   });
 });
-
-export const triggerWorkspaceCrawl = createAsyncThunk(
-  'workspace/triggerCrawl',
-  async (payload: { project_id: string; url: string }) => {
-    return apiRequest<SiteCrawlItem>('/seo-audit/crawls/run/', { method: 'POST', body: payload });
-  },
-);
 
 export const createManualArticleAction = createAsyncThunk(
   'workspace/createArticle',
@@ -147,7 +127,6 @@ const workspaceSlice = createSlice({
         state.loading = false;
         state.projects = action.payload.projects;
         state.articles = action.payload.articles;
-        state.crawls = action.payload.crawls;
       })
       .addCase(fetchWorkspaceOverview.rejected, (state, action) => {
         state.loading = false;
@@ -155,9 +134,6 @@ const workspaceSlice = createSlice({
       })
       .addCase(createWorkspaceProject.fulfilled, (state, action) => {
         state.projects.unshift(action.payload);
-      })
-      .addCase(triggerWorkspaceCrawl.fulfilled, (state, action) => {
-        state.crawls.unshift(action.payload);
       })
       .addCase(createManualArticleAction.fulfilled, (state, action) => {
         state.articles.unshift(action.payload);

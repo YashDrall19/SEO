@@ -3,6 +3,17 @@ import { apiRequest } from '@/lib/api';
 import type { PublicPricingPlan, PublicTestimonial } from './publicSlice';
 
 export interface EnquiryAuditReportSummary {
+  provider: 'crawler' | 'google';
+  retry_allowed?: boolean;
+  trigger: 'automatic' | 'admin' | 'user' | 'legacy';
+  created_at: string;
+  started_at: string | null;
+  completed_at: string | null;
+  google_summary?: {
+    stage?: 'validating' | 'search_console' | 'mobile' | 'desktop' | 'completed' | 'failed';
+    search_console?: { property: string; totals?: { clicks: number; impressions: number; ctr: number; position: number | string } | null };
+    devices?: Partial<Record<'Mobile' | 'Desktop', Record<string, number | null>>>;
+  };
   pages_crawled: number;
   progress?: { discovered: number; processed: number; waiting: number } | null;
   id: string;
@@ -11,7 +22,6 @@ export interface EnquiryAuditReportSummary {
   technical_score: number | null;
   onpage_score: number | null;
   performance_score: number | null;
-  error_message: string;
 }
 
 export interface AdminEnquiry {
@@ -115,6 +125,8 @@ interface AdminState {
   testimonials: PublicTestimonial[];
   plans: PublicPricingPlan[];
   enquiries: AdminEnquiry[];
+  enquiriesRequest?: string;
+  enquiriesHasNext: boolean;
   users: AdminUserRow[];
   loading: boolean;
   saving: boolean;
@@ -127,6 +139,7 @@ const initialState: AdminState = {
   testimonials: [],
   plans: [],
   enquiries: [],
+  enquiriesHasNext: false,
   users: [],
   loading: false,
   saving: false,
@@ -183,10 +196,18 @@ export const deleteAdminPlan = createAsyncThunk('admin/deletePlan', async (id: s
   return id;
 });
 
-export const fetchAdminEnquiries = createAsyncThunk('admin/fetchEnquiries', async () => {
-  const res = await apiRequest<{ results?: AdminEnquiry[] } | AdminEnquiry[]>('/analytics/admin/enquiries/');
-  return Array.isArray(res) ? res : res.results ?? [];
-});
+export const fetchAdminEnquiries = createAsyncThunk(
+  'admin/fetchEnquiries',
+  async ({ page, search, status }: { page: number; search: string; status: string }, { signal }) => {
+    const params = new URLSearchParams({ page: String(page) });
+    if (search.trim()) params.set('search', search.trim());
+    if (status !== 'all') params.set('status', status);
+    const res = await apiRequest<{ results: AdminEnquiry[]; next: string | null }>(
+      `/analytics/admin/enquiries/?${params}`, { signal },
+    );
+    return { items: res.results, hasNext: Boolean(res.next) };
+  },
+);
 
 export const updateAdminEnquiry = createAsyncThunk(
   'admin/updateEnquiry',
@@ -206,19 +227,17 @@ export const rerunEnquiryAudit = createAsyncThunk('admin/rerunEnquiryAudit', asy
   });
 });
 
-export type AuditVariant = 'summary' | 'detailed';
-
-function auditEndpoint(id: string, variant: AuditVariant) {
-  return `/seo-audit/admin/enquiries/${id}/${variant === 'detailed' ? 'detailed-report' : 'report'}/`;
+function auditEndpoint(id: string, reportId: string) {
+  return `/seo-audit/admin/enquiries/${id}/history/${reportId}/report/`;
 }
 
 // Keep private report documents and download bytes out of Redux and its action history.
-export function fetchEnquiryAuditReport(id: string, variant: AuditVariant) {
-  return apiRequest<{ report_html: string }>(auditEndpoint(id, variant), { cache: 'no-store' });
+export function fetchEnquiryAuditReport(id: string, reportId: string) {
+  return apiRequest<{ report_html: string }>(auditEndpoint(id, reportId), { cache: 'no-store' });
 }
 
-export async function downloadAuditPdf(id: string, variant: AuditVariant) {
-  const file = await apiRequest<Blob>(`${auditEndpoint(id, variant)}pdf/`, {
+export async function downloadAuditPdf(id: string, reportId: string) {
+  const file = await apiRequest<Blob>(`${auditEndpoint(id, reportId)}pdf/`, {
     responseType: 'blob',
     cache: 'no-store',
   });
@@ -226,7 +245,7 @@ export async function downloadAuditPdf(id: string, variant: AuditVariant) {
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `rankpilot-${variant}-${id}.pdf`;
+  link.download = `rankpilot-audit-${reportId}.pdf`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
@@ -285,8 +304,17 @@ const adminSlice = createSlice({
       .addCase(deleteAdminPlan.fulfilled, (state, action) => {
         state.plans = state.plans.filter((p) => p.id !== action.payload);
       })
+      .addCase(fetchAdminEnquiries.pending, (state, action) => {
+        state.enquiriesRequest = action.meta.requestId;
+      })
       .addCase(fetchAdminEnquiries.fulfilled, (state, action) => {
-        state.enquiries = action.payload;
+        if (state.enquiriesRequest !== action.meta.requestId) return;
+        state.enquiries = action.payload.items;
+        state.enquiriesHasNext = action.payload.hasNext;
+        state.enquiriesRequest = undefined;
+      })
+      .addCase(fetchAdminEnquiries.rejected, (state, action) => {
+        if (state.enquiriesRequest === action.meta.requestId) state.enquiriesRequest = undefined;
       })
       .addCase(updateAdminEnquiry.fulfilled, (state, action) => {
         state.enquiries = state.enquiries.map((e) => (e.id === action.payload.id ? action.payload : e));

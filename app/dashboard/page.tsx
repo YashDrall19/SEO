@@ -9,10 +9,8 @@ import {
   Circle,
   FileText,
   FolderKanban,
-  Globe,
   LogOut,
   Plus,
-  Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -24,7 +22,6 @@ import {
   createWorkspaceProject,
   fetchBrainEntries,
   fetchWorkspaceOverview,
-  triggerWorkspaceCrawl,
 } from '@/store/slices/workspaceSlice';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LogoutConfirmDialog } from '@/components/auth/logout-confirm-dialog';
@@ -33,14 +30,13 @@ export default function WorkspaceDashboardPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { user, initialized } = useAppSelector((state) => state.auth);
-  const { projects, articles, crawls, brainEntries, loading } = useAppSelector((state) => state.workspace);
+  const { projects, articles, brainEntries, loading } = useAppSelector((state) => state.workspace);
 
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [projectName, setProjectName] = useState('');
   const [projectUrl, setProjectUrl] = useState('');
   const [projectNiche, setProjectNiche] = useState('');
-  const [crawlUrl, setCrawlUrl] = useState('');
   const [articleTitle, setArticleTitle] = useState('');
   const [articleKeyword, setArticleKeyword] = useState('');
   const [articleBody, setArticleBody] = useState('');
@@ -82,18 +78,6 @@ export default function WorkspaceDashboardPage() {
       toast.success('Project created.');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to create project.');
-    }
-  };
-
-  const handleCrawl = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeProject) return toast.error('Create a project first.');
-    try {
-      await dispatch(triggerWorkspaceCrawl({ project_id: activeProject.id, url: crawlUrl || activeProject.domain_url })).unwrap();
-      setCrawlUrl('');
-      toast.success('Site crawl queued.');
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Failed to trigger crawl.');
     }
   };
 
@@ -180,7 +164,7 @@ export default function WorkspaceDashboardPage() {
           <p className="text-sm text-muted">Signed in as {user.email} ({user.role})</p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6">
           {/* Projects */}
           <div className="rounded-2xl border border-hair bg-card p-6">
             <div className="mb-4 flex items-center gap-2">
@@ -228,38 +212,6 @@ export default function WorkspaceDashboardPage() {
               {!loading && projects.length === 0 && (
                 <p className="text-sm text-muted">Create your first SEO project above.</p>
               )}
-            </div>
-          </div>
-
-          {/* Site Crawl */}
-          <div className="rounded-2xl border border-hair bg-card p-6">
-            <div className="mb-4 flex items-center gap-2">
-              <Globe className="h-5 w-5 text-accent" />
-              <h2 className="font-bold">Site Audit & Crawls ({crawls.length})</h2>
-            </div>
-            <form onSubmit={handleCrawl} className="mb-4 flex gap-2">
-              <input
-                value={crawlUrl}
-                onChange={(e) => setCrawlUrl(e.target.value)}
-                placeholder={activeProject?.domain_url || 'https://example.com'}
-                className="h-10 flex-1 rounded-md border border-hair bg-base px-3 text-sm"
-              />
-              <button
-                type="submit"
-                className="inline-flex h-10 items-center gap-1.5 rounded-md bg-accent px-4 text-xs font-semibold text-[#F8FAFC]"
-              >
-                <Sparkles className="h-3.5 w-3.5" /> Run Crawl
-              </button>
-            </form>
-            <div className="space-y-2">
-              {crawls.slice(0, 5).map((c) => (
-                <div key={c.id} className="flex items-center justify-between rounded-lg border border-hair bg-base p-3 text-sm">
-                  <span className="truncate font-medium">{c.root_url}</span>
-                  <span className="text-xs text-muted">
-                    {c.status} {c.seo_score !== null ? `· ${c.seo_score}/100` : ''}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
         </div>

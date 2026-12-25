@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
-  fetchAdminDashboard, fetchAdminEnquiries, fetchAdminPlans, fetchAdminTestimonials, fetchAdminUsers,
+  fetchAdminDashboard, fetchAdminPlans, fetchAdminTestimonials, fetchAdminUsers,
 } from '@/store/slices/adminSlice';
 import { AdminDashboardTab } from './admin-dashboard-tab';
 import { AdminTestimonialsTab } from './admin-testimonials-tab';
@@ -36,9 +36,7 @@ export function Plans() {
 }
 
 export function Enquiries() {
-  const dispatch = useAppDispatch();
-  useEffect(() => { dispatch(fetchAdminEnquiries()); }, [dispatch]);
-  return <AdminEnquiriesTab items={useAppSelector(state => state.admin.enquiries)} />;
+  return <AdminEnquiriesTab />;
 }
 
 export function UserList() {
